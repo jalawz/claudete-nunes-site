@@ -1,0 +1,586 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pageTitle = 'Psicóloga Online | Claudete Nunes — TCC para todo o Brasil';
+const pageDescription = 'Psicóloga online com 13 anos de experiência em TCC. Atendimento por videochamada para adultos com ansiedade, autoestima e conflitos. CRP 06/116555.';
+const pageUrl = '/psicologaonline/';
+const pageImage = '/og-image.jpg';
+const base = import.meta.env.BASE_URL;
+
+const whatsappUrl = 'https://wa.me/5511981847166?text=Ol%C3%A1%20Claudete%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o%20online';
+
+const onlineSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Psicoterapia Online',
+  serviceType: 'Psicoterapia online',
+  description: 'Atendimento psicológico online por videochamada para adultos, com base na Terapia Cognitivo-Comportamental (TCC).',
+  provider: {
+    '@type': 'Psychologist',
+    name: 'Claudete Nunes',
+    telephone: '+55-11-98184-7166',
+    url: 'https://claudetenunes.com',
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: 'Brasil',
+  },
+  availableChannel: {
+    '@type': 'ServiceChannel',
+    serviceUrl: 'https://claudetenunes.com/psicologaonline/',
+    servicePhone: '+55-11-98184-7166',
+  },
+};
+---
+
+<Layout title={pageTitle} description={pageDescription} canonicalURL={pageUrl} image={pageImage}>
+
+  <!-- Hero -->
+  <section class="page-hero" aria-labelledby="hero-title">
+    <div class="container page-hero-grid">
+      <div class="page-hero-copy">
+        <span class="eyebrow">Atendimento online · CRP 06/116555</span>
+        <h1 id="hero-title">Psicóloga online para todo o Brasil</h1>
+        <p class="lede">
+          Psicoterapia para adultos por videochamada, com a mesma qualidade e o mesmo
+          cuidado do atendimento presencial. Baseada em Terapia Cognitivo-Comportamental
+          (TCC) e com 13 anos de experiência clínica.
+        </p>
+
+        <div class="hero-actions">
+          <a href={whatsappUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Agendar sessão online</a>
+          <a href={`${base}#especialidades`} class="btn btn-ghost">Ver especialidades</a>
+        </div>
+
+        <ul class="hero-meta">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Presencial às quartas · Penha, Zona Leste SP
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Online em qualquer cidade
+          </li>
+        </ul>
+      </div>
+
+      <div class="page-hero-media">
+        <img
+          src={`${base}images/claudete-sobre.jpg`}
+          alt="Claudete Nunes em seu consultório, disponível para atendimento online"
+          width="854"
+          height="477"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="online-badge">
+          <span class="dot" aria-hidden="true"></span>
+          Sessões por videochamada
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefícios -->
+  <section class="benefits" aria-labelledby="beneficios-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">Por que online</span>
+        <h2 id="beneficios-title">Cuidado que vai até você</h2>
+        <p>A mesma escuta qualificada, onde quer que você esteja — sem abrir mão do sigilo e da qualidade.</p>
+      </header>
+
+      <div class="benefit-grid">
+        <article class="benefit-card reveal">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <h3>Mesmo cuidado</h3>
+          <p>O atendimento online segue os mesmos princípios técnicos e éticos do presencial, com a mesma abordagem TCC.</p>
+        </article>
+
+        <article class="benefit-card reveal">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <h3>Sigilo garantido</h3>
+          <p>Sessões em plataforma segura, em ambiente reservado, respeitando o Código de Ética do Psicólogo.</p>
+        </article>
+
+        <article class="benefit-card reveal">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <h3>Flexibilidade</h3>
+          <p>Mais facilidade para encaixar a terapia na rotina, com horários combinados de acordo com a sua agenda.</p>
+        </article>
+
+        <article class="benefit-card reveal">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          <h3>Sem deslocamento</h3>
+          <p>Atendimento de qualquer cidade do Brasil, sem trânsito nem tempo perdido entre compromissos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="how" aria-labelledby="como-title">
+    <div class="container how-grid">
+      <div class="how-copy reveal">
+        <span class="eyebrow">Como funciona</span>
+        <h2 id="como-title">Simples de começar</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Fale pelo WhatsApp</h3>
+              <p>Conte brevemente o que procura e combine o melhor dia e horário para a primeira sessão.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Receba o link da sessão</h3>
+              <p>Você recebe o acesso à videochamada e orientações simples para um encontro tranquilo.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Encontros regulares</h3>
+              <p>As sessões acontecem com a frequência combinada, em um espaço reservado e sigiloso.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="how-media reveal">
+        <img
+          src={`${base}images/claudete-mini.jpeg`}
+          alt="Momento de leitura e estudo, representando o processo terapêutico"
+          width="854"
+          height="1280"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Especialidades -->
+  <section class="topics" aria-labelledby="temas-title">
+    <div class="container">
+      <header class="section-head is-center reveal">
+        <span class="eyebrow">Temas trabalhados</span>
+        <h2 id="temas-title">No que a terapia pode ajudar</h2>
+        <p>O atendimento online é indicado para adultos que buscam acompanhamento psicológico contínuo.</p>
+      </header>
+
+      <div class="topic-grid">
+        <article class="topic-card reveal">
+          <h3>Ansiedade</h3>
+          <p>Preocupação excessiva, pensamentos acelerados, tensão e sensação de sobrecarga.</p>
+        </article>
+        <article class="topic-card reveal">
+          <h3>Conflitos</h3>
+          <p>Desgaste nas relações de trabalho, familiares e afetivas, com dificuldade para se posicionar.</p>
+        </article>
+        <article class="topic-card reveal">
+          <h3>Depressão leve a moderada</h3>
+          <p>Desânimo, perda de interesse e cansaço emocional que afetam a rotina.</p>
+        </article>
+        <article class="topic-card reveal">
+          <h3>Baixa autoestima</h3>
+          <p>Crenças negativas e autocrítica que influenciam decisões, limites e relações.</p>
+        </article>
+      </div>
+
+      <p class="topics-note reveal">
+        O atendimento presencial acontece às quartas-feiras na Penha, Zona Leste de São
+        Paulo. Em Guarulhos, os encontros são pontuais e combinados previamente.
+        <a href={`${base}#contato`}>Fale com a Claudete para saber mais.</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section class="about-online" aria-labelledby="sobre-title">
+    <div class="container about-grid">
+      <div class="about-media reveal">
+        <img
+          src={`${base}images/claudete-hero.jpeg`}
+          alt="Psicóloga Claudete Nunes em seu consultório"
+          width="854"
+          height="1280"
+          loading="lazy"
+        />
+      </div>
+      <div class="about-copy reveal">
+        <span class="eyebrow">Quem sou</span>
+        <h2 id="sobre-title">Claudete Nunes, psicóloga clínica</h2>
+        <p>
+          Com mais de <strong>13 anos de experiência</strong> no atendimento de adultos,
+          Claudete atua com base na <strong>Terapia Cognitivo-Comportamental (TCC)</strong>.
+        </p>
+        <p>
+          O foco do trabalho é ajudar você a compreender melhor seus pensamentos, emoções
+          e comportamentos, favorecendo mais clareza emocional, fortalecimento interno e
+          mudanças possíveis na forma de enfrentar os desafios da vida.
+        </p>
+        <p>
+          Atende principalmente online, para todo o Brasil. O atendimento presencial
+          acontece às quartas-feiras na Penha (Zona Leste de São Paulo) e, em casos
+          pontuais combinados previamente, em Guarulhos.
+        </p>
+
+        <div class="about-badges">
+          <span>CRP 06/116555</span>
+          <span>13 anos de experiência</span>
+          <span>Terapia Cognitivo-Comportamental</span>
+        </div>
+
+        <a href={whatsappUrl} class="btn btn-dark" target="_blank" rel="noopener noreferrer">Agendar sessão online</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="cta-final" aria-labelledby="cta-title">
+    <div class="container cta-inner reveal">
+      <span class="eyebrow is-light">Primeiro passo</span>
+      <h2 id="cta-title">Que tal começar com uma conversa?</h2>
+      <p>Atendimento online para todo o Brasil, com escuta, sigilo e cuidado.</p>
+      <a href={whatsappUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(onlineSchema)}></script>
+
+</Layout>
+
+<style>
+  /* ===== Hero ===== */
+  .page-hero {
+    position: relative;
+    padding: clamp(48px, 6vw, 84px) 0 clamp(56px, 8vw, 96px);
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: -25% -10% auto auto;
+    width: 640px;
+    height: 640px;
+    background: radial-gradient(circle, rgba(180, 101, 63, 0.12), transparent 62%);
+  }
+
+  .page-hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .page-hero-copy h1 {
+    margin: 0 0 1.4rem;
+    font-weight: 400;
+    max-width: 15ch;
+  }
+
+  .lede {
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 54ch;
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .hero-meta li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .hero-meta svg { color: var(--accent); }
+
+  .page-hero-media { position: relative; }
+
+  .page-hero-media img {
+    width: 100%;
+    border-radius: var(--radius-lg) var(--radius-lg) 120px 26px;
+    box-shadow: var(--shadow-lg);
+    object-fit: cover;
+    aspect-ratio: 4 / 3.6;
+  }
+
+  .online-badge {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .online-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2f9e6e;
+    box-shadow: 0 0 0 4px rgba(47, 158, 110, 0.16);
+  }
+
+  /* ===== Benefícios ===== */
+  .benefits { background: var(--white); }
+
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .benefit-card {
+    padding: 2rem 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--cream);
+    transition: var(--transition);
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    background: var(--white);
+  }
+
+  .benefit-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--white);
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .benefit-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+
+  .benefit-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  /* ===== Como funciona ===== */
+  .how { background: var(--sand); }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .how-copy h2 { margin-bottom: 2rem; }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.1rem;
+    align-items: start;
+  }
+
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    font-family: var(--font-display);
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .steps h3 { font-size: 1.08rem; margin: 0.3rem 0 0.35rem; }
+
+  .steps p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
+
+  .how-media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 120px var(--radius-lg) 26px var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ===== Temas ===== */
+  .topics { background: var(--white); }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .topic-card {
+    padding: 1.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--cream);
+    transition: var(--transition);
+  }
+
+  .topic-card:hover {
+    background: var(--white);
+    border-color: rgba(180, 101, 63, 0.3);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .topic-card h3 { font-size: 1.16rem; margin-bottom: 0.5rem; }
+
+  .topic-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+  .topics-note {
+    margin: 2.5rem auto 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 62ch;
+  }
+
+  .topics-note a { font-weight: 700; color: var(--accent-600); }
+
+  /* ===== Sobre ===== */
+  .about-online { background: var(--cream); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .about-media img {
+    width: 100%;
+    aspect-ratio: 4 / 4.6;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: var(--radius-lg) var(--radius-lg) 26px 26px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .about-copy h2 { margin-bottom: 1.4rem; }
+
+  .about-copy p { color: var(--muted); font-size: 1.02rem; line-height: 1.8; }
+
+  .about-copy strong { color: var(--ink); }
+
+  .about-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0;
+  }
+
+  .about-badges span {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--white);
+  }
+
+  /* ===== CTA final ===== */
+  .cta-final {
+    position: relative;
+    background: var(--primary);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: '';
+    position: absolute;
+    inset: -60% 30% auto auto;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(228, 184, 159, 0.18), transparent 62%);
+  }
+
+  .cta-inner { position: relative; max-width: 640px; }
+
+  .cta-final h2 { color: var(--cream); margin-bottom: 0.9rem; }
+
+  .cta-final p {
+    color: rgba(250, 247, 241, 0.72);
+    margin-bottom: 2rem;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1024px) {
+    .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 920px) {
+    .page-hero-grid, .how-grid, .about-grid { grid-template-columns: 1fr; }
+    .page-hero-grid { text-align: center; }
+    .page-hero-copy h1 { margin-left: auto; margin-right: auto; max-width: 18ch; }
+    .lede { margin-left: auto; margin-right: auto; }
+    .hero-actions, .hero-meta { justify-content: center; }
+    .page-hero-media { max-width: 560px; margin: 0 auto; width: 100%; }
+    .how-media { max-width: 420px; margin: 0 auto; width: 100%; order: 2; }
+    .how-copy { order: 1; }
+    .about-media { max-width: 420px; margin: 0 auto; width: 100%; }
+  }
+
+  @media (max-width: 700px) {
+    .topic-grid { grid-template-columns: 1fr; }
+    .benefit-card { padding: 1.6rem; }
+  }
+
+  @media (max-width: 520px) {
+    .benefit-grid { grid-template-columns: 1fr; }
+    .hero-actions .btn { width: 100%; }
+    .page-hero-media img { aspect-ratio: 4 / 3.2; }
+  }
+</style>

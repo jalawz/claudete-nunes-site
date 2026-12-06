@@ -1,0 +1,46 @@
+{
+  "name": "Claudete Nunes - Psicologia",
+  "short_name": "Claudete Nunes",
+  "description": "Psicóloga TCC - 13 anos de experiência em ansiedade, autoestima, depressão e conflitos. Atendimento online para todo o Brasil e presencial às quartas-feiras na Penha, Zona Leste SP.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f1",
+  "theme_color": "#24413C",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["health", "medical", "lifestyle"],
+  "shortcuts": [
+    {
+      "name": "Psicóloga Online",
+      "short_name": "Online",
+      "description": "Atendimento psicológico online",
+      "url": "./psicologaonline/",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "WhatsApp",
+      "short_name": "WhatsApp",
+      "description": "Falar no WhatsApp",
+      "url": "https://wa.me/5511981847166",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

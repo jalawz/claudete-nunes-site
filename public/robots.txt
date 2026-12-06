@@ -1,0 +1,7 @@
+# robots.txt for Claudete Nunes - Psicologia
+User-agent: *
+Allow: /
+Allow: /manifest.json
+
+# Sitemap
+Sitemap: https://claudetenunes.com/sitemap-index.xml

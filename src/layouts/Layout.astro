@@ -1,0 +1,965 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonicalURL?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  section?: string;
+  tags?: string[];
+}
+
+const {
+  title,
+  description,
+  canonicalURL = '/',
+  image = '/og-image.jpg',
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  author = 'Claudete Nunes',
+  section = 'Psicologia',
+  tags = ['psicologia', 'terapia', 'TCC', 'ansiedade', 'autoestima', 'depressão', 'conflitos'],
+} = Astro.props;
+
+const siteUrl = 'https://claudetenunes.com';
+const base = import.meta.env.BASE_URL;
+const fullImageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
+const pageUrl = canonicalURL.startsWith('http') ? canonicalURL : `${siteUrl}${canonicalURL}`;
+const year = new Date().getFullYear();
+const whatsappUrl = 'https://wa.me/5511981847166?text=Ol%C3%A1%20Claudete%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o';
+
+// Schema.org JSON-LD
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': type === 'article' ? 'Article' : 'WebPage',
+  name: title,
+  description: description,
+  url: pageUrl,
+  image: fullImageUrl,
+  author: {
+    '@type': 'Person',
+    name: author,
+    url: siteUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Claudete Nunes - Psicologia',
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}/logo.png`,
+    },
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': pageUrl,
+  },
+  ...(publishedTime && { datePublished: publishedTime }),
+  ...(modifiedTime && { dateModified: modifiedTime }),
+  ...(type === 'article' && {
+    articleSection: section,
+    keywords: tags.join(', '),
+  }),
+};
+
+// LocalBusiness schema for the homepage
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Psychologist',
+  name: 'Claudete Nunes',
+  alternateName: 'Psicóloga Claudete Nunes',
+  description: 'Psicóloga clínica com 13 anos de experiência. Terapia Cognitivo-Comportamental (TCC) para ansiedade, autoestima, depressão e conflitos. Atendimento online para todo o Brasil e presencial às quartas-feiras na Penha, Zona Leste SP.',
+  url: siteUrl,
+  telephone: '+55-11-98184-7166',
+  image: `${siteUrl}/images/claudete-hero.jpeg`,
+  logo: `${siteUrl}/logo.png`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Penha',
+    addressLocality: 'São Paulo',
+    addressRegion: 'SP',
+    addressCountry: 'BR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: -23.5333,
+    longitude: -46.5167,
+  },
+  priceRange: '$$',
+  currenciesAccepted: 'BRL',
+  paymentAccepted: 'PIX, Cartão de Crédito, Dinheiro',
+  areaServed: {
+    '@type': 'GeoCircle',
+    geoMidpoint: {
+      '@type': 'GeoCoordinates',
+      latitude: -23.5333,
+      longitude: -46.5167,
+    },
+    geoRadius: '50000',
+  },
+  knowsAbout: [
+    'Terapia Cognitivo-Comportamental',
+    'Ansiedade',
+    'Autoestima',
+    'Depressão',
+    'Conflitos familiares',
+    'Conflitos no trabalho',
+    'Psicoterapia online',
+  ],
+  sameAs: [
+    'https://wa.me/5511981847166',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Serviços de Psicoterapia',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Psicoterapia para Ansiedade',
+          description: 'Tratamento para preocupação excessiva, pensamentos acelerados, tensão constante e sensação de sobrecarga.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Psicoterapia para Conflitos',
+          description: 'Conflitos no trabalho, relacionamentos e família. Desenvolvimento de formas equilibradas de se posicionar.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Psicoterapia para Depressão Leve a Moderada',
+          description: 'Espaço de cuidado para desânimo, perda de interesse, cansaço emocional e dificuldade na rotina.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Psicoterapia para Baixa Autoestima',
+          description: 'Identificação de crenças negativas e construção de relação mais realista e respeitosa consigo mesma.',
+        },
+      },
+    ],
+  },
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#24413C" />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={tags.join(', ')} />
+    <meta name="author" content={author} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="sitemap" type="application/xml" href={`${base}sitemap-index.xml`} />
+    <link rel="alternate" type="application/rss+xml" title="Claudete Nunes — Psicologia" href={`${base}rss.xml`} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Claudete Nunes — Psicóloga, Terapia Cognitivo-Comportamental" />
+    <meta property="og:site_name" content="Claudete Nunes - Psicologia" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={pageUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullImageUrl} />
+    <meta name="twitter:image:alt" content="Claudete Nunes — Psicóloga, Terapia Cognitivo-Comportamental" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)}></script>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Fonts -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}manifest.json`} />
+
+    <!-- Progressive enhancement flag (keeps content visible without JS) -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
+    <!-- Global Styles -->
+    <style is:global>
+      :root {
+        --ink: #10201c;
+        --ink-soft: #1b2e28;
+        --primary: #24413c;
+        --primary-600: #2e524b;
+        --primary-100: #dce7e2;
+        --accent: #b4653f;
+        --accent-600: #9a5231;
+        --accent-100: #f6e4d9;
+        --cream: #faf7f1;
+        --sand: #f1ebe0;
+        --white: #ffffff;
+        --text: #1e2a26;
+        --muted: #5f6b66;
+        --border: #e6ded1;
+        --radius-sm: 14px;
+        --radius: 22px;
+        --radius-lg: 32px;
+        --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+        --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --container: 1180px;
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        --shadow-sm: 0 1px 2px rgba(16, 32, 28, 0.04), 0 10px 30px -18px rgba(16, 32, 28, 0.25);
+        --shadow-md: 0 24px 60px -28px rgba(16, 32, 28, 0.35);
+        --shadow-lg: 0 40px 90px -40px rgba(16, 32, 28, 0.45);
+        --transition: all 0.35s var(--ease);
+
+        /* Aliases kept for older components */
+        --color-primary: var(--primary);
+        --color-primary-light: var(--primary-600);
+        --color-secondary: var(--primary-600);
+        --color-accent: var(--accent);
+        --color-accent-hover: var(--accent-600);
+        --color-background: var(--cream);
+        --color-surface: var(--white);
+        --color-text: var(--text);
+        --color-text-light: var(--muted);
+        --color-border: var(--border);
+        --font-heading: var(--font-display);
+        --spacing-xs: 0.5rem;
+        --spacing-sm: 1rem;
+        --spacing-md: 2rem;
+        --spacing-lg: 4rem;
+        --spacing-xl: 6rem;
+        --container-max: var(--container);
+        --border-radius: var(--radius);
+        --shadow-sm-old: var(--shadow-sm);
+        --shadow-md-old: var(--shadow-md);
+        --shadow-lg-old: var(--shadow-lg);
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--text);
+        background-color: var(--cream);
+        overflow-x: hidden;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-display);
+        font-optical-sizing: auto;
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin-top: 0;
+      }
+
+      h1 { font-size: clamp(2.6rem, 5.6vw, 4.35rem); }
+      h2 { font-size: clamp(2rem, 4vw, 3.15rem); }
+      h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.25; }
+
+      p { margin: 0 0 1rem; }
+
+      a {
+        color: var(--primary);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      a:hover { color: var(--accent); }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      ::selection {
+        background: var(--accent-100);
+        color: var(--ink);
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      section {
+        padding: clamp(64px, 8vw, 112px) 0;
+      }
+
+      /* Skip link for accessibility */
+      .skip-link {
+        position: absolute;
+        top: -100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--primary);
+        color: white;
+        padding: 0.75rem 1.25rem;
+        border-radius: 999px;
+        z-index: 10000;
+        transition: top 0.3s;
+      }
+
+      .skip-link:focus { top: 12px; color: white; }
+
+      /* Eyebrow / kicker */
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent-600);
+        margin-bottom: 1.25rem;
+      }
+
+      .eyebrow::before {
+        content: '';
+        width: 26px;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.55;
+      }
+
+      .eyebrow.is-light { color: #e4b89f; }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.95rem 1.65rem;
+        font-family: var(--font-body);
+        font-size: 0.97rem;
+        font-weight: 600;
+        line-height: 1.2;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: var(--transition);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .btn svg { flex-shrink: 0; }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 12px 28px -14px rgba(180, 101, 63, 0.7);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-600);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 18px 34px -16px rgba(154, 82, 49, 0.75);
+      }
+
+      .btn-dark {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .btn-dark:hover {
+        background: var(--ink);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--primary);
+        border-color: rgba(36, 65, 60, 0.22);
+      }
+
+      .btn-ghost:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      .btn-light {
+        background: #fff;
+        color: var(--primary);
+      }
+
+      .btn-light:hover {
+        background: var(--sand);
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      .btn-outline-light {
+        background: transparent;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+
+      .btn-outline-light:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.6);
+      }
+
+      /* Aliases for older classes */
+      .btn-secondary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-secondary:hover { background: var(--ink); color: #fff; }
+      .btn-outline {
+        background: transparent;
+        color: var(--primary);
+        border: 1px solid rgba(36, 65, 60, 0.25);
+      }
+      .btn-outline:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+      /* Section headings */
+      .section-head {
+        max-width: 720px;
+        margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      }
+
+      .section-head.is-center {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+
+      .section-head.is-center .eyebrow {
+        justify-content: center;
+      }
+
+      .section-head p {
+        color: var(--muted);
+        font-size: 1.08rem;
+        margin: 1rem 0 0;
+        max-width: 60ch;
+      }
+
+      .section-head.is-center p { margin-left: auto; margin-right: auto; }
+
+      /* Cards */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .card {
+        position: relative;
+        background: var(--white);
+        padding: 2rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(180, 101, 63, 0.3);
+      }
+
+      .card h3 { margin-bottom: 0.6rem; }
+
+      .card p {
+        color: var(--muted);
+        font-size: 0.97rem;
+        margin: 0;
+      }
+
+      .card-icon {
+        width: 54px;
+        height: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        background: var(--sand);
+        color: var(--primary);
+        margin-bottom: 1.4rem;
+      }
+
+      /* Scroll reveal */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+        will-change: opacity, transform;
+      }
+
+      .js .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .js .reveal { opacity: 1; transform: none; transition: none; }
+        .btn:hover, .card:hover { transform: none; }
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(250, 247, 241, 0.82);
+        backdrop-filter: blur(16px) saturate(1.4);
+        -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        border-bottom: 1px solid rgba(230, 222, 209, 0.7);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        height: 80px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        color: var(--ink);
+        flex-shrink: 0;
+      }
+
+      .brand:hover { color: var(--ink); }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--primary);
+        color: var(--cream);
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+
+      .brand-text strong {
+        font-family: var(--font-display);
+        font-size: 1.18rem;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-text small {
+        font-size: 0.66rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .nav-links a {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--text);
+        padding: 0.55rem 0.85rem;
+        border-radius: 999px;
+      }
+
+      .nav-links a:hover { background: var(--sand); color: var(--primary); }
+
+      .nav-links a.nav-cta {
+        margin-left: 0.5rem;
+        padding: 0.72rem 1.3rem;
+        font-size: 0.9rem;
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .nav-links a.nav-cta:hover { background: var(--accent); color: #fff; }
+
+      .mobile-menu-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        cursor: pointer;
+        color: var(--primary);
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--ink);
+        color: rgba(250, 247, 241, 0.72);
+        padding: clamp(56px, 7vw, 88px) 0 32px;
+      }
+
+      .site-footer h3, .site-footer h4 { color: var(--cream); }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1.1fr 1fr;
+        gap: 2.5rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid rgba(250, 247, 241, 0.12);
+      }
+
+      .footer-brand .brand-mark { background: rgba(250, 247, 241, 0.1); }
+      .footer-brand .brand-text strong { color: var(--cream); }
+      .footer-brand .brand-text small { color: rgba(250, 247, 241, 0.55); }
+
+      .footer-brand p {
+        margin: 1.25rem 0 0;
+        font-size: 0.95rem;
+        max-width: 34ch;
+        color: rgba(250, 247, 241, 0.66);
+      }
+
+      .footer-brand .crp {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.35rem 0.85rem;
+        border: 1px solid rgba(250, 247, 241, 0.18);
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #e4b89f;
+      }
+
+      .footer-col h4 {
+        font-family: var(--font-body);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(250, 247, 241, 0.5);
+        margin-bottom: 1.25rem;
+      }
+
+      .footer-col ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.7rem;
+      }
+
+      .footer-col li, .footer-col p { font-size: 0.94rem; margin: 0; }
+
+      .footer-col a { color: rgba(250, 247, 241, 0.75); }
+      .footer-col a:hover { color: #e4b89f; }
+
+      .footer-col address {
+        font-style: normal;
+        font-size: 0.94rem;
+        line-height: 1.9;
+      }
+
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1.75rem;
+        font-size: 0.8rem;
+        color: rgba(250, 247, 241, 0.45);
+        flex-wrap: wrap;
+      }
+
+      .footer-bottom p { margin: 0; }
+
+      .footer-bottom .disclaimer { font-size: 0.78rem; max-width: 52ch; }
+
+      /* WhatsApp Float Button */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 90;
+      }
+
+      .whatsapp-float a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.85rem 1.35rem;
+        background: #25d366;
+        color: #08301c;
+        font-weight: 700;
+        font-size: 0.92rem;
+        border-radius: 999px;
+        box-shadow: 0 14px 34px -12px rgba(37, 211, 102, 0.6);
+        transition: var(--transition);
+      }
+
+      .whatsapp-float a:hover {
+        background: #1ebe5b;
+        color: #08301c;
+        transform: translateY(-2px);
+      }
+
+      .whatsapp-float svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+      /* Focus visible for accessibility */
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* Responsive */
+      @media (max-width: 920px) {
+        .nav { height: 72px; }
+
+        .mobile-menu-btn { display: inline-flex; }
+
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 1px);
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.25rem;
+          padding: 1rem 24px 1.5rem;
+          background: var(--cream);
+          border-bottom: 1px solid var(--border);
+          box-shadow: var(--shadow-md);
+          display: none;
+        }
+
+        .nav-links.is-open { display: flex; }
+
+        .nav-links a { padding: 0.85rem 1rem; }
+
+        .nav-links a.nav-cta { margin: 0.5rem 0 0; text-align: center; }
+
+        .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .footer-brand { grid-column: 1 / -1; }
+      }
+
+      @media (max-width: 620px) {
+        .container { padding: 0 20px; }
+        .footer-grid { grid-template-columns: 1fr; }
+        .footer-bottom { flex-direction: column; text-align: center; }
+        .whatsapp-float { bottom: 16px; right: 16px; }
+        .whatsapp-float span { display: none; }
+        .whatsapp-float a { padding: 0.9rem; }
+      }
+
+      /* Print styles */
+      @media print {
+        .whatsapp-float, .site-header, .site-footer, .btn { display: none !important; }
+        body { font-size: 12pt; line-height: 1.5; background: #fff; }
+        a { text-decoration: none; color: inherit; }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header class="site-header" role="banner">
+      <nav class="nav container" aria-label="Navegação principal">
+        <a href={`${base}`} class="brand" aria-label="Claudete Nunes - Psicologia - Página inicial">
+          <span class="brand-mark" aria-hidden="true">CN</span>
+          <span class="brand-text">
+            <strong>Claudete Nunes</strong>
+            <small>Psicóloga · TCC</small>
+          </span>
+        </a>
+
+        <div class="nav-links" id="mobile-menu">
+          <a href={`${base}`}>Início</a>
+          <a href={`${base}#especialidades`}>Especialidades</a>
+          <a href={`${base}#sobre`}>Sobre</a>
+          <a href={`${base}psicologaonline/`}>Psicóloga Online</a>
+          <a href={`${base}#contato`}>Contato</a>
+          <a href={whatsappUrl} class="nav-cta" target="_blank" rel="noopener noreferrer">Agendar sessão</a>
+        </div>
+
+        <button class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" role="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href={`${base}`} class="brand" aria-label="Claudete Nunes - Psicologia">
+              <span class="brand-mark" aria-hidden="true">CN</span>
+              <span class="brand-text">
+                <strong>Claudete Nunes</strong>
+                <small>Psicóloga · TCC</small>
+              </span>
+            </a>
+            <p>Psicoterapia para adultos com base na Terapia Cognitivo-Comportamental. Um espaço de escuta e cuidado para ansiedade, autoestima, depressão e conflitos.</p>
+            <span class="crp">CRP 06/116555</span>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navegação</h4>
+            <ul>
+              <li><a href={`${base}`}>Início</a></li>
+              <li><a href={`${base}#especialidades`}>Especialidades</a></li>
+              <li><a href={`${base}#sobre`}>Sobre</a></li>
+              <li><a href={`${base}psicologaonline/`}>Psicóloga Online</a></li>
+              <li><a href={`${base}#contato`}>Contato</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Atendimento</h4>
+            <address>
+              <p><strong>Presencial:</strong> quartas-feiras na Penha, Zona Leste — São Paulo/SP</p>
+              <p><strong>Guarulhos:</strong> casos pontuais, com agendamento prévio</p>
+              <p><strong>Online:</strong> para todo o Brasil</p>
+              <p><a href="tel:+5511981847166">(11) 98184-7166</a></p>
+            </address>
+          </div>
+
+          <div class="footer-col">
+            <h4>Agendamento</h4>
+            <p>Sessões com hora marcada, presencial ou online.</p>
+            <p style="margin-top: 1rem;">
+              <a href={whatsappUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Penha,+Zona+Leste,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener noreferrer">Ver localização no mapa</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; {year} Claudete Nunes — Psicologia. Todos os direitos reservados.</p>
+          <p class="disclaimer">Este site tem caráter informativo e não substitui consulta psicológica ou médica.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a10.008 10.008 0 01-3.105-.712c-.333-.085-.571-.198-.769-.372-.222-.174-.47-.297-.571-.372-.198-.149-.372-.223-.571-.075-.198.149-.57.734-.792 1.177-.198.446-.488.973-.488 1.413 0 .446.074.973.223 1.36.148.373.372.735.57 1.042.198.305 1.178 1.707 2.105 1.92.347.075 1.595-.15 1.794-.223.199-.074.372-.223.52-.446.148-.222.172-.47.074-.57-.099-.123-.273-.173-.57-.049l-.372.198a.36.36 0 01-.446.05.33.33 0 01-.174-.124c-.273-.373-.712-1.288-.916-1.81-.198-.523-.322-.914-.372-1.087-.074-.174-.397-.149-.67.1-.272.248-.598.789-.846 1.351-.248.576-.373 1.127-.373 1.654 0 .447.123.87.372 1.244.198.347.546.67.895.99.348.32.745.57 1.195.696.476.149 1.088.05 1.384-.223.546-.497.82-1.239.846-1.73.025-.523-.173-1.015-.57-1.413-.372-.373-.998-.721-1.653-.77-.323-.025-.67-.05-.967-.174-.373-.1-.917-.323-1.214-.62-.398-.322-.697-.75-.895-1.139-.198-.372-.272-.744-.272-1.118 0-.373.075-.744.272-1.117.198-.347.497-.696.845-1.044.348-.347.77-.62 1.214-.793.373-.15.745-.224 1.142-.224.373 0 .745.075 1.094.223.348.149.646.348.895.597.248.248.446.57.57.916.123.372.075.814-.025 1.213a22.37 22.37 0 01-.742 2.547c-.348 1.094-1.178 2.479-1.87 3.268-.323.397-.792.696-1.337.797-.546.075-1.117.05-1.595-.1-.546-.174-1.179-.422-1.73-.745a9.86 9.86 0 01-.793-1.437 35.54 35.54 0 00-.372-.696c-.1-.198-.174-.422-.2-.62a1.05 1.05 0 00-.075-.472 1.02 1.02 0 00-.298-.347c-.223-.222-.52-.397-.845-.472-.347-.074-.814-.124-1.262-.174-.57-.05-1.214-.074-1.76-.074-.62 0-1.194.05-1.693.174-.523.123-.943.348-1.24.67-.297.323-.57.722-.67 1.14-.1.423-.1.814-.075 1.213.025.422.223.87.57 1.264.372.372.943.646 1.596.845.523.174.97.272 1.466.223.497-.05 1.044-.174 1.49-.423.57-.323.998-.814 1.214-1.414.222-.62.148-1.213.05-1.76-.075-.523-.322-.998-.793-1.361a8.15 8.15 0 00-1.142-.87 8.8 8.8 0 00-1.438-.62c-.422-.05-.87-.074-1.315-.075h-.005c-5.048 0-9.672 3.835-10.413 8.89-.049.372-.074.744-.074 1.117 0 4.065 3.305 7.372 7.372 7.372 2.864 0 5.448-1.573 6.68-3.862.124-.222.223-.446.322-.57.1-.124.223-.198.446-.198.173 0 .322.074.47.199.199.149.348.398.47.622.124.223.198.547.198 1.117 0 .697-.149 1.543-.523 2.207a37.35 37.35 0 01-1.015 2.233c-.372.62-.846 1.213-1.414 1.66-.57.447-1.263.77-1.985.99-.598.223-1.22.322-1.76.248-.547-.074-1.143-.223-1.595-.573-.447-.347-.82-1.76-.99-2.626-.198-.894-.198-1.788-.149-2.36.05-.57.198-1.143.47-1.688.272-.546.67-.943 1.195-1.213.523-.272 1.144-.422 1.794-.446.647-.025 1.395.05 1.842.248.446.198.77.447 1.015.77.248.322.397.722.397 1.194 0 .57-.149 1.168-.497 1.688-.348.523-.845.944-1.466 1.213-.62.273-1.292.397-1.89.322-.598-.075-1.17-.347-1.714-.793-.546-.447-.916-1.014-1.094-1.536a85.65 85.65 0 01-.47-1.714c-.075-.497-.075-1.015-.05-1.438.025-.348.174-.67.422-.916.298-.272.719-.546 1.214-.722.523-.173 1.07-.272 1.595-.272.423 0 .845.075 1.214.223.372.149.697.398.99.745.273.323.47.722.57 1.14.1.422.1.844.075 1.24-.025.422-.223.814-.57 1.14-.348.347-.82.597-1.36.745-.546.149-1.17.223-1.76.148z" />
+        </svg>
+        <span>Agendar no WhatsApp</span>
+      </a>
+    </div>
+
+    <!-- Header + interactions -->
+    <script>
+      const menuBtn = document.querySelector('.mobile-menu-btn');
+      const navLinks = document.querySelector('.nav-links');
+
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = navLinks.classList.toggle('is-open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+          menuBtn.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('is-open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = document.querySelectorAll('.reveal');
+
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

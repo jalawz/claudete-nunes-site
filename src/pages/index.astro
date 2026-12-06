@@ -1,0 +1,1270 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pageTitle = 'Psicóloga Claudete Nunes | TCC na Zona Leste e Online';
+const pageDescription = 'Psicóloga Claudete Nunes: 13 anos de experiência em TCC para ansiedade, autoestima e conflitos. Online para todo o Brasil e presencial às quartas na Penha, SP.';
+const pageUrl = '/';
+const pageImage = '/og-image.jpg';
+const base = import.meta.env.BASE_URL;
+
+const whatsappUrl = 'https://wa.me/5511981847166?text=Ol%C3%A1%20Claudete%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o';
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Penha,+Zona+Leste,+S%C3%A3o+Paulo+-+SP';
+const googleReviewsUrl = 'https://www.google.com/search?q=Claudete+Nunes+Psic%C3%B3loga+Penha+avalia%C3%A7%C3%B5es';
+
+const faq = [
+  {
+    q: 'Como funciona a primeira sessão?',
+    a: 'A primeira conversa é um espaço de acolhimento e escuta. Você conta o que está buscando, tira dúvidas sobre o processo e, juntas, vocês definem os próximos passos. Não é necessário preparar nada antes.',
+  },
+  {
+    q: 'Onde acontece o atendimento presencial?',
+    a: 'O atendimento presencial acontece às quartas-feiras, na Penha (Zona Leste de São Paulo). Em Guarulhos, há encontros pontuais, sempre combinados previamente. A maior parte dos atendimentos acontece online, para todo o Brasil.',
+  },
+  {
+    q: 'O atendimento online é tão eficaz quanto o presencial?',
+    a: 'Sim. A psicoterapia online segue os mesmos princípios técnicos e éticos do atendimento presencial, com sessões por videochamada em plataforma segura. É uma boa opção para quem mora longe, viaja ou prefere o conforto de casa.',
+  },
+  {
+    q: 'Qual abordagem é utilizada?',
+    a: 'O trabalho é baseado na Terapia Cognitivo-Comportamental (TCC), uma abordagem com ampla evidência científica. O foco é compreender a relação entre pensamentos, emoções e comportamentos para construir mudanças possíveis.',
+  },
+  {
+    q: 'Com que frequência acontecem as sessões?',
+    a: 'Em geral, o acompanhamento acontece em encontros semanais, mas a frequência é combinada no início e pode ser ajustada conforme o processo evolui. A duração de cada sessão é informada no primeiro contato.',
+  },
+  {
+    q: 'O sigilo é garantido?',
+    a: 'Sim. O sigilo profissional é um princípio do Código de Ética do Psicólogo. Tudo o que é conversado em sessão é confidencial, dentro dos limites previstos na legislação.',
+  },
+  {
+    q: 'Como faço para agendar?',
+    a: 'O caminho mais rápido é falar pelo WhatsApp. Você pode contar brevemente o que procura e combinar o melhor dia e horário para a primeira sessão, presencial ou online.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<Layout title={pageTitle} description={pageDescription} canonicalURL={pageUrl} image={pageImage}>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Claudete Nunes · CRP 06/116555</span>
+        <h1 id="hero-title">
+          Psicoterapia para viver com mais <em>clareza e leveza</em>.
+        </h1>
+        <p class="lede">
+          Atendimento para adultos com foco em ansiedade, autoestima, depressão leve e
+          conflitos no trabalho, nos relacionamentos e na família. Um espaço de escuta,
+          com base em Terapia Cognitivo-Comportamental e 13 anos de experiência clínica.
+        </p>
+
+        <div class="hero-actions">
+          <a href={whatsappUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a10.008 10.008 0 01-3.105-.712c-.333-.085-.571-.198-.769-.372-.222-.174-.47-.297-.571-.372-.198-.149-.372-.223-.571-.075-.198.149-.57.734-.792 1.177-.198.446-.488.973-.488 1.413 0 .446.074.973.223 1.36.148.373.372.735.57 1.042.198.305 1.178 1.707 2.105 1.92.347.075 1.595-.15 1.794-.223.199-.074.372-.223.52-.446.148-.222.172-.47.074-.57-.099-.123-.273-.173-.57-.049l-.372.198a.36.36 0 01-.446.05.33.33 0 01-.174-.124c-.273-.373-.712-1.288-.916-1.81-.198-.523-.322-.914-.372-1.087-.074-.174-.397-.149-.67.1-.272.248-.598.789-.846 1.351-.248.576-.373 1.127-.373 1.654 0 .447.123.87.372 1.244.198.347.546.67.895.99.348.32.745.57 1.195.696.476.149 1.088.05 1.384-.223.546-.497.82-1.239.846-1.73.025-.523-.173-1.015-.57-1.413-.372-.373-.998-.721-1.653-.77-.323-.025-.67-.05-.967-.174-.373-.1-.917-.323-1.214-.62-.398-.322-.697-.75-.895-1.139-.198-.372-.272-.744-.272-1.118 0-.373.075-.744.272-1.117.198-.347.497-.696.845-1.044.348-.347.77-.62 1.214-.793.373-.15.745-.224 1.142-.224.373 0 .745.075 1.094.223.348.149.646.348.895.597.248.248.446.57.57.916.123.372.075.814-.025 1.213a22.37 22.37 0 01-.742 2.547c-.348 1.094-1.178 2.479-1.87 3.268-.323.397-.792.696-1.337.797-.546.075-1.117.05-1.595-.1-.546-.174-1.179-.422-1.73-.745a9.86 9.86 0 01-.793-1.437 35.54 35.54 0 00-.372-.696c-.1-.198-.174-.422-.2-.62a1.05 1.05 0 00-.075-.472 1.02 1.02 0 00-.298-.347c-.223-.222-.52-.397-.845-.472-.347-.074-.814-.124-1.262-.174-.57-.05-1.214-.074-1.76-.074-.62 0-1.194.05-1.693.174-.523.123-.943.348-1.24.67-.297.323-.57.722-.67 1.14-.1.423-.1.814-.075 1.213.025.422.223.87.57 1.264.372.372.943.646 1.596.845.523.174.97.272 1.466.223.497-.05 1.044-.174 1.49-.423.57-.323.998-.814 1.214-1.414.222-.62.148-1.213.05-1.76-.075-.523-.322-.998-.793-1.361a8.15 8.15 0 00-1.142-.87 8.8 8.8 0 00-1.438-.62c-.422-.05-.87-.074-1.315-.075h-.005c-5.048 0-9.672 3.835-10.413 8.89-.049.372-.074.744-.074 1.117 0 4.065 3.305 7.372 7.372 7.372 2.864 0 5.448-1.573 6.68-3.862.124-.222.223-.446.322-.57.1-.124.223-.198.446-.198.173 0 .322.074.47.199.199.149.348.398.47.622.124.223.198.547.198 1.117 0 .697-.149 1.543-.523 2.207a37.35 37.35 0 01-1.015 2.233c-.372.62-.846 1.213-1.414 1.66-.57.447-1.263.77-1.985.99-.598.223-1.22.322-1.76.248-.547-.074-1.143-.223-1.595-.573-.447-.347-.82-1.76-.99-2.626-.198-.894-.198-1.788-.149-2.36.05-.57.198-1.143.47-1.688.272-.546.67-.943 1.195-1.213.523-.272 1.144-.422 1.794-.446.647-.025 1.395.05 1.842.248.446.198.77.447 1.015.77.248.322.397.722.397 1.194 0 .57-.149 1.168-.497 1.688-.348.523-.845.944-1.466 1.213-.62.273-1.292.397-1.89.322-.598-.075-1.17-.347-1.714-.793-.546-.447-.916-1.014-1.094-1.536a85.65 85.65 0 01-.47-1.714c-.075-.497-.075-1.015-.05-1.438.025-.348.174-.67.422-.916.298-.272.719-.546 1.214-.722.523-.173 1.07-.272 1.595-.272.423 0 .845.075 1.214.223.372.149.697.398.99.745.273.323.47.722.57 1.14.1.422.1.844.075 1.24-.025.422-.223.814-.57 1.14-.348.347-.82.597-1.36.745-.546.149-1.17.223-1.76.148z" />
+            </svg>
+            Agendar pelo WhatsApp
+          </a>
+          <a href="#especialidades" class="btn btn-ghost">Conhecer especialidades</a>
+        </div>
+
+        <ul class="hero-meta">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Presencial: quartas na Penha
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg>
+            Online para todo o Brasil
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img
+            src={`${base}images/claudete-hero.jpeg`}
+            alt="Psicóloga Claudete Nunes em seu consultório, sentada em um sofá"
+            width="854"
+            height="1280"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-badge hero-badge--years">
+          <strong>13+</strong>
+          <span>anos de<br />experiência clínica</span>
+        </div>
+        <div class="hero-badge hero-badge--crp">
+          <span class="dot" aria-hidden="true"></span>
+          Psicóloga com CRP ativo
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section class="strip" aria-label="Diferenciais do atendimento">
+    <div class="container strip-grid">
+      <div class="strip-item">
+        <span class="strip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
+        <div><strong>13 anos de experiência</strong><span>atendimento clínico para adultos</span></div>
+      </div>
+      <div class="strip-item">
+        <span class="strip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div><strong>Terapia Cognitivo-Comportamental</strong><span>abordagem baseada em evidências</span></div>
+      </div>
+      <div class="strip-item">
+        <span class="strip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        <div><strong>Presencial</strong><span>quartas-feiras na Penha (Zona Leste)</span></div>
+      </div>
+      <div class="strip-item">
+        <span class="strip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </span>
+        <div><strong>Atendimento online</strong><span>sessões seguras para todo o Brasil</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Especialidades -->
+  <section id="especialidades" class="specialties" aria-labelledby="especialidades-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">Especialidades</span>
+        <h2 id="especialidades-title">O que podemos trabalhar juntas</h2>
+        <p>
+          A psicoterapia é um espaço para compreender padrões, ampliar a clareza emocional
+          e construir formas mais saudáveis de lidar com o cotidiano.
+        </p>
+      </header>
+
+      <div class="spec-grid">
+        <article class="spec-card reveal">
+          <span class="spec-index" aria-hidden="true">01</span>
+          <h3>Ansiedade</h3>
+          <p>
+            Preocupação excessiva, dificuldade para relaxar, pensamentos acelerados e
+            sensação de sobrecarga. Na terapia, compreendemos os padrões de pensamento
+            envolvidos no sofrimento e construímos novas formas de lidar com a rotina.
+          </p>
+        </article>
+
+        <article class="spec-card reveal">
+          <span class="spec-index" aria-hidden="true">02</span>
+          <h3>Conflitos no trabalho, relacionamentos e família</h3>
+          <p>
+            Desgaste emocional, insegurança, irritação, culpa e dificuldade para tomar
+            decisões. O objetivo é identificar reações recorrentes e desenvolver formas
+            mais equilibradas de se posicionar diante das relações.
+          </p>
+        </article>
+
+        <article class="spec-card reveal">
+          <span class="spec-index" aria-hidden="true">03</span>
+          <h3>Depressão leve a moderada</h3>
+          <p>
+            Desânimo, perda de interesse, cansaço emocional e dificuldade para seguir a
+            rotina. Um espaço de cuidado para entender o funcionamento emocional e
+            construir novos recursos para este momento.
+          </p>
+        </article>
+
+        <article class="spec-card reveal">
+          <span class="spec-index" aria-hidden="true">04</span>
+          <h3>Baixa autoestima</h3>
+          <p>
+            Crenças negativas fortalecidas ao longo da vida podem afetar decisões, limites
+            e a forma como você se percebe. O processo favorece uma relação mais realista,
+            respeitosa e consciente consigo mesma.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="about" aria-labelledby="sobre-title">
+    <div class="container about-grid">
+      <div class="about-media reveal">
+        <img
+          src={`${base}images/claudete-sobre.jpg`}
+          alt="Claudete Nunes em seu consultório, sentada à mesa de trabalho"
+          width="854"
+          height="477"
+          loading="lazy"
+        />
+        <div class="about-caption">
+          <span class="caption-dot" aria-hidden="true"></span>
+          Consultório na Penha · Zona Leste SP
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <span class="eyebrow">Quem sou</span>
+        <h2 id="sobre-title">Escuta qualificada e cuidado baseado em evidências</h2>
+        <p>
+          Claudete é psicóloga clínica, com mais de <strong>13 anos de experiência</strong>
+          no atendimento de adultos. Atua com base na
+          <strong>Terapia Cognitivo-Comportamental (TCC)</strong>, oferecendo acompanhamento
+          para ansiedade, baixa autoestima, depressão leve a moderada e conflitos no
+          trabalho, nos relacionamentos e na família.
+        </p>
+        <p>
+          Seu foco é ajudar você a compreender melhor seus pensamentos, emoções e
+          comportamentos, favorecendo mais clareza emocional, fortalecimento interno e
+          mudanças possíveis na forma de enfrentar os desafios da vida.
+        </p>
+
+        <div class="about-stats">
+          <div><strong>13+</strong><span>anos de experiência</span></div>
+          <div><strong>TCC</strong><span>abordagem baseada em evidências</span></div>
+          <div><strong>2</strong><span>formatos: presencial e online</span></div>
+        </div>
+
+        <a href={whatsappUrl} class="btn btn-dark" target="_blank" rel="noopener noreferrer">Conversar com a Claudete</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Processo terapêutico -->
+  <section class="process" aria-labelledby="processo-title">
+    <div class="container process-grid">
+      <div class="process-media reveal">
+        <img
+          src={`${base}images/claudete-mini.jpeg`}
+          alt="Mãos folheando um livro durante um momento de estudo"
+          width="854"
+          height="1280"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="process-copy reveal">
+        <span class="eyebrow">Como funciona</span>
+        <h2 id="processo-title">Um processo no seu tempo</h2>
+        <p class="process-intro">
+          Cada história é única. Por isso, o acompanhamento é construído junto com você,
+          respeitando seu ritmo e suas necessidades.
+        </p>
+
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Primeiro contato</h3>
+              <p>Você fala pelo WhatsApp, conta brevemente o que procura e combinamos o melhor dia e horário.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Primeira sessão</h3>
+              <p>Um espaço de escuta e acolhimento para entender sua história e o que você deseja trabalhar.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Acompanhamento</h3>
+              <p>Encontros regulares, com objetivos construídos em conjunto e ajustados conforme o processo evolui.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modalidades -->
+  <section class="modalities" aria-labelledby="modalidades-title">
+    <div class="container">
+      <header class="section-head is-center reveal">
+        <span class="eyebrow">Modalidades</span>
+        <h2 id="modalidades-title">Escolha o formato que combina com você</h2>
+        <p>O atendimento costuma acontecer online. O presencial é às quartas-feiras, na Penha.</p>
+      </header>
+
+      <div class="mode-grid">
+        <article class="mode-card reveal">
+          <span class="mode-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </span>
+          <h3>Presencial</h3>
+          <p>Atendimento às quartas-feiras na Penha, Zona Leste de São Paulo. Em Guarulhos, os encontros são pontuais e combinados previamente.</p>
+          <ul>
+            <li>Penha — Zona Leste SP (quartas-feiras)</li>
+            <li>Guarulhos — somente com agendamento prévio</li>
+            <li>Ambiente sigiloso e acolhedor</li>
+            <li>Atendimento com hora marcada</li>
+          </ul>
+        </article>
+
+        <article class="mode-card mode-card--dark reveal">
+          <span class="mode-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          <h3>Online</h3>
+          <p>O formato mais frequente do acompanhamento: sessões por videochamada, com a mesma qualidade e acolhimento do presencial. Para todo o Brasil.</p>
+          <ul>
+            <li>Plataforma segura e sigilosa</li>
+            <li>Flexibilidade de horários</li>
+            <li>Sem deslocamento</li>
+            <li>Mesma abordagem TCC</li>
+          </ul>
+          <a href={`${base}psicologaonline/`} class="mode-link">Saiba mais sobre o atendimento online →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google reviews -->
+  <section class="reviews" aria-labelledby="avaliacoes-title">
+    <div class="container reviews-inner reveal">
+      <div class="reviews-copy">
+        <span class="eyebrow is-light">Avaliações</span>
+        <h2 id="avaliacoes-title">O que dizem no Google</h2>
+        <p>
+          As recomendações de quem já passou pelo acompanhamento estão publicadas
+          diretamente no Google. Você pode ler as avaliações reais e, se quiser, deixar
+          a sua.
+        </p>
+      </div>
+      <div class="reviews-action">
+        <a href={googleReviewsUrl} class="btn btn-light" target="_blank" rel="noopener noreferrer">
+          Ver avaliações no Google
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="container faq-inner">
+      <header class="section-head is-center reveal">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2 id="faq-title">Antes de começar</h2>
+        <p>Algumas respostas para as perguntas mais comuns sobre o atendimento.</p>
+      </header>
+
+      <div class="faq-list reveal">
+        {faq.map((item) => (
+          <details class="faq-item">
+            <summary>
+              <span>{item.q}</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="contact" aria-labelledby="contato-title">
+    <div class="container contact-grid">
+      <div class="contact-copy reveal">
+        <span class="eyebrow is-light">Contato</span>
+        <h2 id="contato-title">Vamos conversar?</h2>
+        <p>
+          Se você sente que é hora de cuidar de si, o primeiro passo pode ser uma
+          conversa. O atendimento costuma acontecer online, para todo o Brasil, e o
+          presencial é às quartas-feiras na Penha (Zona Leste SP). Em Guarulhos, os
+          encontros são combinados previamente.
+        </p>
+
+        <div class="contact-actions">
+          <a href={whatsappUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Agendar pelo WhatsApp
+          </a>
+          <a href="tel:+5511981847166" class="btn btn-outline-light">
+            (11) 98184-7166
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="contact-row">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <strong>Presencial</strong>
+            <span>Penha, Zona Leste — São Paulo/SP<br />Quartas-feiras · Guarulhos mediante agendamento</span>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg>
+          </span>
+          <div>
+            <strong>Online</strong>
+            <span>Para todo o Brasil, por videochamada</span>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <div>
+            <strong>Horários</strong>
+            <span>Atendimento com hora marcada</span>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          </span>
+          <div>
+            <strong>Telefone e WhatsApp</strong>
+            <span><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">(11) 98184-7166</a></span>
+          </div>
+        </div>
+
+        <a href={mapsUrl} class="contact-map" target="_blank" rel="noopener noreferrer">
+          Ver localização no Google Maps
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+</Layout>
+
+<style>
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    padding: clamp(48px, 6vw, 84px) 0 clamp(56px, 8vw, 104px);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: -20% -10% auto auto;
+    width: 720px;
+    height: 720px;
+    background: radial-gradient(circle, rgba(180, 101, 63, 0.12), transparent 62%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: auto auto -30% -15%;
+    width: 620px;
+    height: 620px;
+    background: radial-gradient(circle, rgba(36, 65, 60, 0.09), transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .hero-copy h1 {
+    margin: 0 0 1.5rem;
+    font-weight: 400;
+  }
+
+  .hero-copy h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .lede {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 54ch;
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .hero-meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-meta svg { color: var(--accent); }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    width: min(100%, 420px);
+    aspect-ratio: 1;
+    transform: translateX(-42%);
+    border: 1px solid rgba(180, 101, 63, 0.28);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-frame {
+    position: relative;
+    width: min(100%, 410px);
+    aspect-ratio: 4 / 5;
+    border-radius: 220px 220px 26px 26px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    background: var(--sand);
+    z-index: 1;
+  }
+
+  .hero-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 28%;
+  }
+
+  .hero-badge {
+    position: absolute;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(230, 222, 209, 0.9);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .hero-badge--years {
+    left: -6%;
+    bottom: 8%;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.85rem 1.1rem;
+  }
+
+  .hero-badge--years strong {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .hero-badge--years span {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .hero-badge--crp {
+    right: -4%;
+    top: 7%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.95rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary);
+    border-radius: 999px;
+  }
+
+  .hero-badge--crp .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2f9e6e;
+    box-shadow: 0 0 0 4px rgba(47, 158, 110, 0.16);
+  }
+
+  /* ===== Trust strip ===== */
+  .strip {
+    padding: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  .strip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .strip-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .strip-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--sand);
+    color: var(--primary);
+  }
+
+  .strip-item strong {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .strip-item span:not(.strip-icon) {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ===== Especialidades ===== */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .spec-card {
+    position: relative;
+    padding: 2.25rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    overflow: hidden;
+  }
+
+  .spec-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .spec-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(180, 101, 63, 0.28);
+  }
+
+  .spec-card:hover::after { transform: scaleY(1); }
+
+  .spec-index {
+    position: absolute;
+    top: 1.4rem;
+    right: 1.6rem;
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 400;
+    line-height: 1;
+    color: rgba(180, 101, 63, 0.22);
+  }
+
+  .spec-card h3 {
+    font-size: 1.32rem;
+    margin-bottom: 0.7rem;
+    max-width: 90%;
+  }
+
+  .spec-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  /* ===== Sobre ===== */
+  .about { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .about-media { position: relative; }
+
+  .about-media img {
+    width: 100%;
+    aspect-ratio: 4 / 3.4;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .about-media::before {
+    content: '';
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    border: 1px solid rgba(36, 65, 60, 0.18);
+    border-radius: var(--radius-lg);
+    z-index: -1;
+  }
+
+  .about-caption {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 1rem;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .caption-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .about-text h2 { margin-bottom: 1.4rem; max-width: 20ch; }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  .about-text strong { color: var(--ink); font-weight: 700; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-stats strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .about-stats span {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.4;
+    display: block;
+  }
+
+  /* ===== Processo ===== */
+  .process { background: var(--sand); }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .process-media {
+    position: relative;
+  }
+
+  .process-media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg) var(--radius-lg) 120px 26px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .process-media::after {
+    content: '';
+    position: absolute;
+    inset: auto -16px -16px auto;
+    width: 110px;
+    height: 110px;
+    border-radius: 24px;
+    background: var(--accent-100);
+    z-index: -1;
+  }
+
+  .process-copy h2 { margin-bottom: 1rem; }
+
+  .process-intro {
+    color: var(--muted);
+    max-width: 46ch;
+    margin-bottom: 2rem;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.1rem;
+    align-items: start;
+  }
+
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .steps h3 {
+    font-size: 1.08rem;
+    margin: 0.35rem 0 0.35rem;
+  }
+
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  /* ===== Modalidades ===== */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .mode-card {
+    padding: 2.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+  }
+
+  .mode-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+  .mode-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: var(--sand);
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .mode-card h3 { font-size: 1.5rem; margin-bottom: 0.7rem; }
+
+  .mode-card p { color: var(--muted); font-size: 0.98rem; }
+
+  .mode-card ul {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .mode-card li {
+    position: relative;
+    padding-left: 1.6rem;
+    font-size: 0.93rem;
+    color: var(--text);
+  }
+
+  .mode-card li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.7;
+  }
+
+  .mode-card--dark {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--cream);
+  }
+
+  .mode-card--dark h3 { color: var(--cream); }
+  .mode-card--dark p { color: rgba(250, 247, 241, 0.75); }
+  .mode-card--dark li { color: rgba(250, 247, 241, 0.9); }
+  .mode-card--dark li::before { background: #e4b89f; }
+  .mode-card--dark .mode-icon { background: rgba(250, 247, 241, 0.1); color: #e4b89f; }
+
+  .mode-link {
+    display: inline-block;
+    margin-top: 1.75rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #e4b89f;
+  }
+
+  .mode-link:hover { color: var(--cream); }
+
+  /* ===== Reviews ===== */
+  .reviews {
+    position: relative;
+    background: var(--primary);
+    overflow: hidden;
+  }
+
+  .reviews::before {
+    content: '';
+    position: absolute;
+    inset: -40% auto auto -10%;
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, rgba(228, 184, 159, 0.18), transparent 65%);
+  }
+
+  .reviews-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .reviews-copy { max-width: 560px; }
+
+  .reviews h2 { color: var(--cream); margin-bottom: 0.9rem; }
+
+  .reviews p {
+    color: rgba(250, 247, 241, 0.72);
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .reviews-action { flex-shrink: 0; }
+
+  /* ===== FAQ ===== */
+  .faq { background: var(--white); }
+
+  .faq-inner { max-width: 860px; }
+
+  .faq-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.35rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    color: var(--ink);
+    transition: color 0.25s var(--ease);
+  }
+
+  .faq-item summary::-webkit-details-marker { display: none; }
+
+  .faq-item summary:hover { color: var(--accent-600); }
+
+  .faq-icon {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+
+  .faq-icon::before,
+  .faq-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+  }
+
+  .faq-icon::before { width: 9px; height: 1.5px; }
+  .faq-icon::after { width: 1.5px; height: 9px; transition: opacity 0.3s; }
+
+  .faq-item[open] .faq-icon { transform: rotate(180deg); border-color: var(--accent); }
+  .faq-item[open] .faq-icon::after { opacity: 0; }
+
+  .faq-item p {
+    margin: 0;
+    padding: 0 2.5rem 1.4rem 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.75;
+    max-width: 68ch;
+  }
+
+  /* ===== Contato ===== */
+  .contact {
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: auto auto -45% -10%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(36, 65, 60, 0.55), transparent 62%);
+  }
+
+  .contact-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 0.92fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .contact h2 { color: var(--cream); margin-bottom: 1rem; }
+
+  .contact-copy p {
+    color: rgba(250, 247, 241, 0.72);
+    max-width: 46ch;
+    font-size: 1.02rem;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .contact-card {
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: rgba(250, 247, 241, 0.05);
+    border: 1px solid rgba(250, 247, 241, 0.12);
+    backdrop-filter: blur(6px);
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 -0.75rem;
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid rgba(250, 247, 241, 0.09);
+    border-radius: 14px;
+    transition: background 0.3s var(--ease);
+  }
+
+  .contact-row:first-child { padding-top: 0.75rem; }
+
+  .contact-row:hover { background: rgba(250, 247, 241, 0.045); }
+
+  .contact-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(228, 184, 159, 0.1);
+    border: 1px solid rgba(228, 184, 159, 0.3);
+    color: #e9c3a9;
+    transition: background 0.35s var(--ease), color 0.35s var(--ease),
+      border-color 0.35s var(--ease), transform 0.35s var(--ease),
+      box-shadow 0.35s var(--ease);
+  }
+
+  .contact-row:hover .contact-icon {
+    background: #e4b89f;
+    border-color: #e4b89f;
+    color: var(--ink);
+    transform: translateY(-2px) scale(1.07);
+    box-shadow: 0 10px 24px -10px rgba(228, 184, 159, 0.55);
+  }
+
+  .contact-row strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--cream);
+    margin-bottom: 0.15rem;
+    transition: color 0.3s var(--ease);
+  }
+
+  .contact-row:hover strong { color: #fff; }
+
+  .contact-row div span {
+    display: block;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: rgba(250, 247, 241, 0.66);
+  }
+
+  .contact-row a { color: rgba(250, 247, 241, 0.8); }
+  .contact-row a:hover { color: #e4b89f; }
+
+  .contact-map {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.4rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #e4b89f;
+  }
+
+  .contact-map svg { transition: transform 0.3s var(--ease); }
+
+  .contact-map:hover { color: var(--cream); }
+  .contact-map:hover svg { transform: translate(3px, -3px); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1024px) {
+    .strip-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      text-align: center;
+    }
+
+    .hero-copy { order: 1; }
+    .hero-visual { order: 2; }
+    .hero-copy h1 { max-width: 16ch; margin-left: auto; margin-right: auto; }
+    .lede { margin-left: auto; margin-right: auto; }
+    .hero-actions, .hero-meta { justify-content: center; }
+    .hero-visual::before { transform: translateX(-50%); }
+
+    .about-grid, .process-grid, .contact-grid { grid-template-columns: 1fr; }
+
+    .about-media { order: 2; }
+    .about-text { order: 1; }
+    .about-media::before { display: none; }
+    .process-media { max-width: 460px; margin: 0 auto; }
+    .contact-card { max-width: 560px; }
+  }
+
+  @media (max-width: 700px) {
+    .spec-grid, .mode-grid { grid-template-columns: 1fr; }
+
+    .hero-badge--years { left: 0; bottom: 4%; }
+    .hero-badge--crp { right: 0; top: 4%; }
+
+    .spec-card { padding: 1.75rem; }
+    .mode-card { padding: 2rem; }
+
+    .reviews-inner { flex-direction: column; align-items: flex-start; }
+
+    .about-stats { gap: 0.75rem; }
+    .about-stats strong { font-size: 1.6rem; }
+  }
+
+  @media (max-width: 520px) {
+    .strip-grid { grid-template-columns: 1fr; }
+    .hero-frame { width: 86%; }
+    .hero-actions .btn { width: 100%; }
+    .hero-badge--crp { display: none; }
+  }
+</style>
