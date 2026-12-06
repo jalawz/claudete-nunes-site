@@ -1,15 +1,21 @@
 ---
+/**
+ * Página inicial - Home
+ */
 import Layout from '../layouts/Layout.astro';
+import { siteConfig, getWhatsAppUrl, getMapsUrl, getGoogleReviewsUrl } from '../config/site';
+import { faqPageSchema } from '../components/schema';
 
-const pageTitle = 'Psicóloga Claudete Nunes | TCC na Zona Leste e Online';
-const pageDescription = 'Psicóloga Claudete Nunes: 13 anos de experiência em TCC para ansiedade, autoestima e conflitos. Online para todo o Brasil e presencial às quartas na Penha, SP.';
-const pageUrl = '/';
-const pageImage = '/og-image.jpg';
+const { psychologist, contact, locations, seo, schema } = siteConfig;
 const base = import.meta.env.BASE_URL;
+const whatsappUrl = getWhatsAppUrl();
+const mapsUrl = getMapsUrl();
+const googleReviewsUrl = getGoogleReviewsUrl();
 
-const whatsappUrl = 'https://wa.me/5511981847166?text=Ol%C3%A1%20Claudete%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o';
-const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Penha,+Zona+Leste,+S%C3%A3o+Paulo+-+SP';
-const googleReviewsUrl = 'https://www.google.com/search?q=Claudete+Nunes+Psic%C3%B3loga+Penha+avalia%C3%A7%C3%B5es';
+const pageTitle = seo.defaultTitle;
+const pageDescription = seo.defaultDescription;
+const pageUrl = '/';
+const pageImage = seo.ogImage;
 
 const faq = [
   {
@@ -18,7 +24,7 @@ const faq = [
   },
   {
     q: 'Onde acontece o atendimento presencial?',
-    a: 'O atendimento presencial acontece às quartas-feiras, na Penha (Zona Leste de São Paulo). Em Guarulhos, há encontros pontuais, sempre combinados previamente. A maior parte dos atendimentos acontece online, para todo o Brasil.',
+    a: `O atendimento presencial acontece às quartas-feiras, na ${locations.presencial.neighborhood} (${locations.presencial.zone} de ${locations.presencial.city}). Em ${locations.guarulhos.city}, há encontros pontuais, sempre combinados previamente. A maior parte dos atendimentos acontece online, para todo o Brasil.`,
   },
   {
     q: 'O atendimento online é tão eficaz quanto o presencial?',
@@ -26,7 +32,7 @@ const faq = [
   },
   {
     q: 'Qual abordagem é utilizada?',
-    a: 'O trabalho é baseado na Terapia Cognitivo-Comportamental (TCC), uma abordagem com ampla evidência científica. O foco é compreender a relação entre pensamentos, emoções e comportamentos para construir mudanças possíveis.',
+    a: `O trabalho é baseado na ${psychologist.approach}, uma abordagem com ampla evidência científica. O foco é compreender a relação entre pensamentos, emoções e comportamentos para construir mudanças possíveis.`,
   },
   {
     q: 'Com que frequência acontecem as sessões?',
@@ -42,40 +48,35 @@ const faq = [
   },
 ];
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.a,
-    },
-  })),
-};
+const faqSchema = faqPageSchema(faq);
 ---
 
-<Layout title={pageTitle} description={pageDescription} canonicalURL={pageUrl} image={pageImage}>
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalURL={pageUrl}
+  image={pageImage}
+  includeLocalBusinessSchema={true}
+>
 
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Claudete Nunes · CRP 06/116555</span>
+        <span class="eyebrow">{psychologist.name} · CRP {psychologist.crp}</span>
         <h1 id="hero-title">
           Psicoterapia para viver com mais <em>clareza e leveza</em>.
         </h1>
         <p class="lede">
           Atendimento para adultos com foco em ansiedade, autoestima, depressão leve e
           conflitos no trabalho, nos relacionamentos e na família. Um espaço de escuta,
-          com base em Terapia Cognitivo-Comportamental e 13 anos de experiência clínica.
+          com base em Terapia Cognitivo-Comportamental e {psychologist.experienceYears} anos de experiência clínica.
         </p>
 
         <div class="hero-actions">
           <a href={whatsappUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a10.008 10.008 0 01-3.105-.712c-.333-.085-.571-.198-.769-.372-.222-.174-.47-.297-.571-.372-.198-.149-.372-.223-.571-.075-.198.149-.57.734-.792 1.177-.198.446-.488.973-.488 1.413 0 .446.074.973.223 1.36.148.373.372.735.57 1.042.198.305 1.178 1.707 2.105 1.92.347.075 1.595-.15 1.794-.223.199-.074.372-.223.52-.446.148-.222.172-.47.074-.57-.099-.123-.273-.173-.57-.049l-.372.198a.36.36 0 01-.446.05.33.33 0 01-.174-.124c-.273-.373-.712-1.288-.916-1.81-.198-.523-.322-.914-.372-1.087-.074-.174-.397-.149-.67.1-.272.248-.598.789-.846 1.351-.248.576-.373 1.127-.373 1.654 0 .447.123.87.372 1.244.198.347.546.67.895.99.348.32.745.57 1.195.696.476.149 1.088.05 1.384-.223.546-.497.82-1.239.846-1.73.025-.523-.173-1.015-.57-1.413-.372-.373-.998-.721-1.653-.77-.323-.025-.67-.05-.967-.174-.373-.1-.917-.323-1.214-.62-.398-.322-.697-.75-.895-1.139-.198-.372-.272-.744-.272-1.118 0-.373.075-.744.272-1.117.198-.347.497-.696.845-1.044.348-.347.77-.62 1.214-.793.373-.15.745-.224 1.142-.224.373 0 .745.075 1.094.223.348.149.646.348.895.597.248.248.446.57.57.916.123.372.075.814-.025 1.213a22.37 22.37 0 01-.742 2.547c-.348 1.094-1.178 2.479-1.87 3.268-.323.397-.792.696-1.337.797-.546.075-1.117.05-1.595-.1-.546-.174-1.179-.422-1.73-.745a9.86 9.86 0 01-.793-1.437 35.54 35.54 0 00-.372-.696c-.1-.198-.174-.422-.2-.62a1.05 1.05 0 00-.075-.472 1.02 1.02 0 00-.298-.347c-.223-.222-.52-.397-.845-.472-.347-.074-.814-.124-1.262-.174-.57-.05-1.214-.074-1.76-.074-.62 0-1.194.05-1.693.174-.523.123-.943.348-1.24.67-.297.323-.57.722-.67 1.14-.1.423-.1.814-.075 1.213.025.422.223.87.57 1.264.372.372.943.646 1.596.845.523.174.97.272 1.466.223.497-.05 1.044-.174 1.49-.423.57-.323.998-.814 1.214-1.414.222-.62.148-1.213.05-1.76-.075-.523-.322-.998-.793-1.361a8.15 8.15 0 00-1.142-.87 8.8 8.8 0 00-1.438-.62c-.422-.05-.87-.074-1.315-.075h-.005c-5.048 0-9.672 3.835-10.413 8.89-.049.372-.074.744-.074 1.117 0 4.065 3.305 7.372 7.372 7.372 2.864 0 5.448-1.573 6.68-3.862.124-.222.223-.446.322-.57.1-.124.223-.198.446-.198.173 0 .322.074.47.199.199.149.348.398.47.622.124.223.198.547.198 1.117 0 .697-.149 1.543-.523 2.207a37.35 37.35 0 01-1.015 2.233c-.372.62-.846 1.213-1.414 1.66-.57.447-1.263.77-1.985.99-.598.223-1.22.322-1.76.248-.547-.074-1.143-.223-1.595-.573-.447-.347-.82-1.76-.99-2.626-.198-.894-.198-1.788-.149-2.36.05-.57.198-1.143.47-1.688.272-.546.67-.943 1.195-1.213.523-.272 1.144-.422 1.794-.446.647-.025 1.395.05 1.842.248.446.198.77.447 1.015.77.248.322.397.722.397 1.194 0 .57-.149 1.168-.497 1.688-.348.523-.845.944-1.466 1.213-.62.273-1.292.397-1.89.322-.598-.075-1.17-.347-1.714-.793-.546-.447-.916-1.014-1.094-1.536a85.65 85.65 0 01-.47-1.714c-.075-.497-.075-1.015-.05-1.438.025-.348.174-.67.422-.916.298-.272.719-.546 1.214-.722.523-.173 1.07-.272 1.595-.272.423 0 .845.075 1.214.223.372.149.697.398.99.745.273.323.47.722.57 1.14.1.422.1.844.075 1.24-.025.422-.223.814-.57 1.14-.348.347-.82.597-1.36.745-.546.149-1.17.223-1.76.148z" />
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a10.008 10.008 0 01-3.105-.712c-.333-.085-.571-.198-.769-.372-.222-.174-.47-.297-.571-.372-.198-.149-.372-.223-.571-.075-.198.149-.57.734-.792 1.177-.198.446-.488.973-.488 1.413 0 .446.074.973.223 1.36.148.373.372.735.57 1.042.198.305 1.178 1.707 2.105 1.92.347.075 1.595-.15 1.794-.223.199-.074.372-.223.52-.446.148-.222.172-.47.074-.57-.099-.123-.273-.173-.57-.049l-.372.198a.36.36 0 01-.446.05.33.33 0 01-.174-.124c-.273-.373-.712-1.288-.916-1.81-.198-.523-.322-.914-.372-1.087-.074-.174-.397-.149-.67.1-.272.248-.598.789-.846 1.351-.248.576-.373 1.127-.373 1.654 0 .447.123.87.372 1.244.198.347.546.67.895.99.348.32.745.57 1.195.696.476.149 1.088.05 1.384-.223.546-.497.82-1.239.846-1.73.025-.523-.173-1.015-.57-1.413-.372-.373-.998-.721-1.653-.77-.323-.025-.67-.05-.967-.174-.373-.1-.917-.323-1.214-.62-.398-.322-.697-.75-.895-1.139-.198-.372-.272-.744-.272-1.118 0-.373.075-.744.272-1.117.198-.347.497-.696.845-1.044.348-.347.77-.62 1.214-.793.373-.15.745-.224 1.142-.224.373 0 .745.075 1.094.223.348.149.646.348.895.597.248.248.446.57.57.916.123.372.075.814-.025 1.213a22.37 22.37 0 01-.742 2.547c-.348 1.094-1.178 2.479-1.87 3.268-.323.397-.792.696-1.337.797-.546.075-1.117.05-1.595-.1-.546-.174-1.179-.422-1.73-.745a9.86 9.86 0 01-.793-1.437 35.54 35.54 0 00-.372-.696c-.1-.198-.174-.422-.2-.62a1.05 1.05 0..." />
             </svg>
             Agendar pelo WhatsApp
           </a>
@@ -85,7 +86,7 @@ const faqSchema = {
         <ul class="hero-meta">
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            Presencial: quartas na Penha
+            Presencial: {locations.presencial.days} na {locations.presencial.neighborhood}
           </li>
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg>
@@ -106,7 +107,7 @@ const faqSchema = {
           />
         </div>
         <div class="hero-badge hero-badge--years">
-          <strong>13+</strong>
+          <strong>{psychologist.experienceYears}+</strong>
           <span>anos de<br />experiência clínica</span>
         </div>
         <div class="hero-badge hero-badge--crp">
@@ -124,7 +125,7 @@ const faqSchema = {
         <span class="strip-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </span>
-        <div><strong>13 anos de experiência</strong><span>atendimento clínico para adultos</span></div>
+        <div><strong>{psychologist.experienceYears} anos de experiência</strong><span>atendimento clínico para adultos</span></div>
       </div>
       <div class="strip-item">
         <span class="strip-icon" aria-hidden="true">
@@ -136,7 +137,7 @@ const faqSchema = {
         <span class="strip-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </span>
-        <div><strong>Presencial</strong><span>quartas-feiras na Penha</span></div>
+        <div><strong>Presencial</strong><span>{locations.presencial.days} na {locations.presencial.neighborhood}</span></div>
       </div>
       <div class="strip-item">
         <span class="strip-icon" aria-hidden="true">
@@ -216,7 +217,7 @@ const faqSchema = {
         />
         <div class="about-caption">
           <span class="caption-dot" aria-hidden="true"></span>
-          Consultório na Penha · Zona Leste SP
+          Consultório na {locations.presencial.neighborhood} · {locations.presencial.zone} {locations.presencial.city}
         </div>
       </div>
 
@@ -224,9 +225,9 @@ const faqSchema = {
         <span class="eyebrow">Quem sou</span>
         <h2 id="sobre-title">Escuta qualificada e cuidado baseado em evidências</h2>
         <p>
-          Claudete é psicóloga clínica, com mais de <strong>13 anos de experiência</strong>
+          {psychologist.name} é psicóloga clínica, com mais de <strong>{psychologist.experienceYears} anos de experiência</strong>
           no atendimento de adultos. Atua com base na
-          <strong>Terapia Cognitivo-Comportamental (TCC)</strong>, oferecendo acompanhamento
+          <strong>{psychologist.approach}</strong>, oferecendo acompanhamento
           para ansiedade, baixa autoestima, depressão leve a moderada e conflitos no
           trabalho, nos relacionamentos e na família.
         </p>
@@ -237,7 +238,7 @@ const faqSchema = {
         </p>
 
         <div class="about-stats">
-          <div><strong>13+</strong><span>anos de experiência</span></div>
+          <div><strong>{psychologist.experienceYears}+</strong><span>anos de experiência</span></div>
           <div><strong>TCC</strong><span>abordagem baseada em evidências</span></div>
           <div><strong>2</strong><span>formatos: presencial e online</span></div>
         </div>
@@ -301,7 +302,7 @@ const faqSchema = {
       <header class="section-head is-center reveal">
         <span class="eyebrow">Modalidades</span>
         <h2 id="modalidades-title">Escolha o formato que combina com você</h2>
-        <p>O atendimento costuma acontecer online. O presencial é às quartas-feiras, na Penha.</p>
+        <p>O atendimento costuma acontecer online. O presencial é às {locations.presencial.days}, na {locations.presencial.neighborhood}.</p>
       </header>
 
       <div class="mode-grid">
@@ -310,10 +311,10 @@ const faqSchema = {
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </span>
           <h3>Presencial</h3>
-          <p>Atendimento às quartas-feiras na Penha, Zona Leste de São Paulo. Em Guarulhos, os encontros são pontuais e combinados previamente.</p>
+          <p>Atendimento às {locations.presencial.days} na {locations.presencial.neighborhood}, {locations.presencial.zone} de {locations.presencial.city}. Em {locations.guarulhos.city}, os encontros são pontuais e combinados previamente.</p>
           <ul>
-            <li>Penha — Zona Leste SP (quartas-feiras)</li>
-            <li>Guarulhos — somente com agendamento prévio</li>
+            <li>{locations.presencial.neighborhood} — {locations.presencial.zone} {locations.presencial.city} ({locations.presencial.days})</li>
+            <li>{locations.guarulhos.city} — {locations.guarulhos.note}</li>
             <li>Ambiente sigiloso e acolhedor</li>
             <li>Atendimento com hora marcada</li>
           </ul>
@@ -390,7 +391,7 @@ const faqSchema = {
         <p>
           Se você sente que é hora de cuidar de si, o primeiro passo pode ser uma
           conversa. O atendimento costuma acontecer online, para todo o Brasil, e o
-          presencial é às quartas-feiras na Penha (Zona Leste SP). Em Guarulhos, os
+          presencial é às {locations.presencial.days} na {locations.presencial.neighborhood} ({locations.presencial.zone} {locations.presencial.city}). Em {locations.guarulhos.city}, os
           encontros são combinados previamente.
         </p>
 
@@ -398,8 +399,8 @@ const faqSchema = {
           <a href={whatsappUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
             Agendar pelo WhatsApp
           </a>
-          <a href="tel:+5511981847166" class="btn btn-outline-light">
-            (11) 98184-7166
+          <a href="tel:{contact.telephone}" class="btn btn-outline-light">
+            {contact.whatsapp.phoneFormatted}
           </a>
         </div>
       </div>
@@ -411,7 +412,7 @@ const faqSchema = {
           </span>
           <div>
             <strong>Presencial</strong>
-            <span>Penha, Zona Leste — São Paulo/SP<br />Quartas-feiras · Guarulhos mediante agendamento</span>
+            <span>{locations.presencial.neighborhood}, {locations.presencial.zone} — {locations.presencial.city}/{locations.presencial.state}<br />{locations.presencial.days} · {locations.guarulhos.city} mediante agendamento</span>
           </div>
         </div>
 
@@ -421,7 +422,7 @@ const faqSchema = {
           </span>
           <div>
             <strong>Online</strong>
-            <span>Para todo o Brasil, por videochamada</span>
+            <span>{locations.online.note}</span>
           </div>
         </div>
 
@@ -441,7 +442,7 @@ const faqSchema = {
           </span>
           <div>
             <strong>Telefone e WhatsApp</strong>
-            <span><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">(11) 98184-7166</a></span>
+            <span><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{contact.whatsapp.phoneFormatted}</a></span>
           </div>
         </div>
 
