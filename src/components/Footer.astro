@@ -1,0 +1,85 @@
+---
+/**
+ * Footer com informações de contato, navegação e redes sociais
+ */
+import { siteConfig, getWhatsAppUrl, getMapsUrl } from '../config/site';
+
+const { psychologist, contact, locations, footer, navigation, social } = siteConfig;
+const whatsappUrl = getWhatsAppUrl();
+const mapsUrl = getMapsUrl();
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+
+// Normaliza URL combinando base + href evitando barras duplas
+const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+  const normalizedHref = href.startsWith('/') ? href : `/${href}`;
+  const url = `${normalizedBase}${normalizedHref}`;
+  return anchor ? `${url}#${anchor}` : url;
+};
+---
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href={joinUrl(base, '/')} class="brand" aria-label={`${psychologist.name} - Psicologia`}>
+          <span class="brand-mark" aria-hidden="true">CN</span>
+          <span class="brand-text">
+            <strong>{psychologist.name}</strong>
+            <small>Psicóloga · TCC</small>
+          </span>
+        </a>
+        <p>Psicoterapia para adultos com base na Terapia Cognitivo-Comportamental. Um espaço de escuta e cuidado para ansiedade, autoestima, depressão e conflitos.</p>
+        <span class="crp">CRP {psychologist.crp}</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          {navigation.links.map((link) => (
+            <li><a href={joinUrl(base, link.href, link.anchor)}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Atendimento</h4>
+        <address>
+          <p><strong>Presencial:</strong> {locations.presencial.days} na {locations.presencial.neighborhood}, {locations.presencial.zone} — {locations.presencial.city}/{locations.presencial.state}</p>
+          <p><strong>{locations.guarulhos.city}:</strong> {locations.guarulhos.note}</p>
+          <p><strong>Online:</strong> {locations.online.note}</p>
+          <p><a href="tel:{contact.telephone}">{contact.whatsapp.phoneFormatted}</a></p>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h4>Agendamento</h4>
+        <p>Sessões com hora marcada, presencial ou online.</p>
+        <p style="margin-top: 1rem;">
+          <a href={whatsappUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">
+          <a href={mapsUrl} target="_blank" rel="noopener noreferrer">Ver localização no mapa</a>
+        </p>
+        {social.instagram && (
+          <p style="margin-top: 1rem; font-size: 0.85rem;">
+            <a href={social.instagram} target="_blank" rel="noopener noreferrer" style="color: rgba(250, 247, 241, 0.75);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align: middle; margin-right: 0.4rem;">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+              Instagram
+            </a>
+          </p>
+        )}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {year} {psychologist.name} — Psicologia. Todos os direitos reservados.</p>
+      <p class="disclaimer">{footer.disclaimer}</p>
+    </div>
+  </div>
+</footer>

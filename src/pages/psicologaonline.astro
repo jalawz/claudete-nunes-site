@@ -1,36 +1,21 @@
 ---
+/**
+ * Página: Psicóloga Online
+ */
 import Layout from '../layouts/Layout.astro';
+import { siteConfig, getWhatsAppUrl } from '../config/site';
+import { onlineServiceSchema } from '../components/schema';
+
+const { psychologist, contact, locations, seo } = siteConfig;
+const base = import.meta.env.BASE_URL;
+const whatsappUrl = getWhatsAppUrl(contact.whatsapp.messageOnline);
 
 const pageTitle = 'Psicóloga Online | Claudete Nunes — TCC para todo o Brasil';
 const pageDescription = 'Psicóloga online com 13 anos de experiência em TCC. Atendimento por videochamada para adultos com ansiedade, autoestima e conflitos. CRP 06/116555.';
 const pageUrl = '/psicologaonline/';
-const pageImage = '/og-image.jpg';
-const base = import.meta.env.BASE_URL;
+const pageImage = seo.ogImage;
 
-const whatsappUrl = 'https://wa.me/5511981847166?text=Ol%C3%A1%20Claudete%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o%20online';
-
-const onlineSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Psicoterapia Online',
-  serviceType: 'Psicoterapia online',
-  description: 'Atendimento psicológico online por videochamada para adultos, com base na Terapia Cognitivo-Comportamental (TCC).',
-  provider: {
-    '@type': 'Psychologist',
-    name: 'Claudete Nunes',
-    telephone: '+55-11-98184-7166',
-    url: 'https://claudetenunes.com',
-  },
-  areaServed: {
-    '@type': 'Country',
-    name: 'Brasil',
-  },
-  availableChannel: {
-    '@type': 'ServiceChannel',
-    serviceUrl: 'https://claudetenunes.com/psicologaonline/',
-    servicePhone: '+55-11-98184-7166',
-  },
-};
+const onlineSchema = onlineServiceSchema();
 ---
 
 <Layout title={pageTitle} description={pageDescription} canonicalURL={pageUrl} image={pageImage}>
@@ -39,12 +24,12 @@ const onlineSchema = {
   <section class="page-hero" aria-labelledby="hero-title">
     <div class="container page-hero-grid">
       <div class="page-hero-copy">
-        <span class="eyebrow">Atendimento online · CRP 06/116555</span>
+        <span class="eyebrow">Atendimento online · CRP {psychologist.crp}</span>
         <h1 id="hero-title">Psicóloga online para todo o Brasil</h1>
         <p class="lede">
           Psicoterapia para adultos por videochamada, com a mesma qualidade e o mesmo
           cuidado do atendimento presencial. Baseada em Terapia Cognitivo-Comportamental
-          (TCC) e com 13 anos de experiência clínica.
+          (TCC) e com {psychologist.experienceYears} anos de experiência clínica.
         </p>
 
         <div class="hero-actions">
@@ -55,7 +40,7 @@ const onlineSchema = {
         <ul class="hero-meta">
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            Presencial às quartas · Penha, Zona Leste SP
+            Presencial às quartas · {locations.presencial.neighborhood}, {locations.presencial.zone} {locations.presencial.city}
           </li>
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -198,8 +183,7 @@ const onlineSchema = {
       </div>
 
       <p class="topics-note reveal">
-        O atendimento presencial acontece às quartas-feiras na Penha, Zona Leste de São
-        Paulo. Em Guarulhos, os encontros são pontuais e combinados previamente.
+        O atendimento presencial acontece às quartas-feiras na {locations.presencial.neighborhood}, {locations.presencial.zone} de {locations.presencial.city}. Em {locations.guarulhos.city}, os encontros são pontuais e combinados previamente.
         <a href={`${base}#contato`}>Fale com a Claudete para saber mais.</a>
       </p>
     </div>
@@ -221,8 +205,8 @@ const onlineSchema = {
         <span class="eyebrow">Quem sou</span>
         <h2 id="sobre-title">Claudete Nunes, psicóloga clínica</h2>
         <p>
-          Com mais de <strong>13 anos de experiência</strong> no atendimento de adultos,
-          Claudete atua com base na <strong>Terapia Cognitivo-Comportamental (TCC)</strong>.
+          Com mais de <strong>{psychologist.experienceYears} anos de experiência</strong> no atendimento de adultos,
+          Claudete atua com base na <strong>{psychologist.approach}</strong>.
         </p>
         <p>
           O foco do trabalho é ajudar você a compreender melhor seus pensamentos, emoções
@@ -231,13 +215,13 @@ const onlineSchema = {
         </p>
         <p>
           Atende principalmente online, para todo o Brasil. O atendimento presencial
-          acontece às quartas-feiras na Penha (Zona Leste de São Paulo) e, em casos
-          pontuais combinados previamente, em Guarulhos.
+          acontece às quartas-feiras na {locations.presencial.neighborhood} ({locations.presencial.zone} de {locations.presencial.city}) e, em casos
+          pontuais combinados previamente, em {locations.guarulhos.city}.
         </p>
 
         <div class="about-badges">
-          <span>CRP 06/116555</span>
-          <span>13 anos de experiência</span>
+          <span>CRP {psychologist.crp}</span>
+          <span>{psychologist.experienceYears} anos de experiência</span>
           <span>Terapia Cognitivo-Comportamental</span>
         </div>
 
@@ -439,7 +423,6 @@ const onlineSchema = {
   }
 
   .steps h3 { font-size: 1.08rem; margin: 0.3rem 0 0.35rem; }
-
   .steps p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
 
   .how-media img {
@@ -475,7 +458,6 @@ const onlineSchema = {
   }
 
   .topic-card h3 { font-size: 1.16rem; margin-bottom: 0.5rem; }
-
   .topic-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
 
   .topics-note {
@@ -508,9 +490,7 @@ const onlineSchema = {
   }
 
   .about-copy h2 { margin-bottom: 1.4rem; }
-
   .about-copy p { color: var(--muted); font-size: 1.02rem; line-height: 1.8; }
-
   .about-copy strong { color: var(--ink); }
 
   .about-badges {
@@ -561,7 +541,7 @@ const onlineSchema = {
     .benefit-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
-  @media (max-width: 920px) {
+  @media (max-width: 920x) {
     .page-hero-grid, .how-grid, .about-grid { grid-template-columns: 1fr; }
     .page-hero-grid { text-align: center; }
     .page-hero-copy h1 { margin-left: auto; margin-right: auto; max-width: 18ch; }

@@ -1,0 +1,67 @@
+---
+/**
+ * Header com navegação responsiva e menu mobile
+ */
+import { siteConfig, getWhatsAppUrl } from '../config/site';
+
+const { navigation, psychologist } = siteConfig;
+const whatsappUrl = getWhatsAppUrl();
+const base = import.meta.env.BASE_URL;
+
+// Normaliza URL combinando base + href evitando barras duplas
+const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+  const normalizedHref = href.startsWith('/') ? href : `/${href}`;
+  const url = `${normalizedBase}${normalizedHref}`;
+  return anchor ? `${url}#${anchor}` : url;
+};
+---
+
+<header class="site-header" role="banner">
+  <nav class="nav container" aria-label="Navegação principal">
+    <a href={joinUrl(base, '/')} class="brand" aria-label={`${psychologist.name} - Psicologia - Página inicial`}>
+      <span class="brand-mark" aria-hidden="true">CN</span>
+      <span class="brand-text">
+        <strong>{psychologist.name}</strong>
+        <small>Psicóloga · TCC</small>
+      </span>
+    </a>
+
+    <div class="nav-links" id="mobile-menu">
+      {navigation.links.map((link) => (
+        <a href={joinUrl(base, link.href, link.anchor)}>
+          {link.label}
+        </a>
+      ))}
+      <a href={whatsappUrl} class="nav-cta" target="_blank" rel="noopener noreferrer">Agendar sessão</a>
+    </div>
+
+    <button class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="21" y2="17"></line>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<script>
+  const menuBtn = document.querySelector('.mobile-menu-btn');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>
