@@ -13,4 +13,9 @@ export default defineConfig({
       cssMinify: true,
     },
   },
+  image: {
+    service: {
+      entrypoint: 'astro/assets/services/sharp',
+    },
+  },
 });

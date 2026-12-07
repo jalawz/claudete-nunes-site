@@ -5,6 +5,11 @@
 import Layout from '../layouts/Layout.astro';
 import { siteConfig, getWhatsAppUrl } from '../config/site';
 import { onlineServiceSchema } from '../components/schema';
+import { Image } from 'astro:assets';
+
+import claudeteHero from '../assets/images/claudete-hero.jpeg';
+import claudeteSobre from '../assets/images/claudete-sobre.jpg';
+import claudeteMini from '../assets/images/claudete-mini.jpeg';
 
 const { psychologist, contact, locations, seo } = siteConfig;
 const base = import.meta.env.BASE_URL;
@@ -50,13 +55,18 @@ const onlineSchema = onlineServiceSchema();
       </div>
 
       <div class="page-hero-media">
-        <img
-          src={`${base}images/claudete-sobre.jpg`}
+        <Image
+          src={claudeteSobre}
           alt="Claudete Nunes em seu consultório, disponível para atendimento online"
-          width="854"
-          height="477"
+          width={854}
+          height={477}
           loading="eager"
           fetchpriority="high"
+          format="avif"
+          quality={80}
+          inferSize={false}
+          sizes="(max-width: 920px) 100vw, 50vw"
+          densities={[1, 2]}
         />
         <div class="online-badge">
           <span class="dot" aria-hidden="true"></span>
@@ -143,12 +153,17 @@ const onlineSchema = onlineServiceSchema();
       </div>
 
       <div class="how-media reveal">
-        <img
-          src={`${base}images/claudete-mini.jpeg`}
+        <Image
+          src={claudeteMini}
           alt="Momento de leitura e estudo, representando o processo terapêutico"
-          width="854"
-          height="1280"
+          width={854}
+          height={1280}
           loading="lazy"
+          format="avif"
+          quality={80}
+          inferSize={false}
+          sizes="(max-width: 920px) 100vw, 410px"
+          densities={[1, 2]}
         />
       </div>
     </div>
@@ -193,12 +208,17 @@ const onlineSchema = onlineServiceSchema();
   <section class="about-online" aria-labelledby="sobre-title">
     <div class="container about-grid">
       <div class="about-media reveal">
-        <img
-          src={`${base}images/claudete-hero.jpeg`}
+        <Image
+          src={claudeteHero}
           alt="Psicóloga Claudete Nunes em seu consultório"
-          width="854"
-          height="1280"
+          width={854}
+          height={1280}
           loading="lazy"
+          format="avif"
+          quality={80}
+          inferSize={false}
+          sizes="(max-width: 920px) 100vw, 410px"
+          densities={[1, 2]}
         />
       </div>
       <div class="about-copy reveal">
@@ -541,7 +561,7 @@ const onlineSchema = onlineServiceSchema();
     .benefit-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
-  @media (max-width: 920x) {
+  @media (max-width: 920px) {
     .page-hero-grid, .how-grid, .about-grid { grid-template-columns: 1fr; }
     .page-hero-grid { text-align: center; }
     .page-hero-copy h1 { margin-left: auto; margin-right: auto; max-width: 18ch; }
