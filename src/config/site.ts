@@ -31,13 +31,24 @@ export const siteConfig = {
     },
     telephone: '+55-11-98184-7166',
     email: '', // opcional
-    // Formulário de contato (configure endpoint para ativar)
+    // Formulário de contato (Formspree configurado)
     form: {
-      enabled: false, // mude para true e configure endpoint
-      endpoint: '', // ex: 'https://formspree.io/f/xxxxxxx' ou '/api/contact'
+      enabled: true,
+      endpoint: 'https://formspree.io/f/moewvwyr',
       method: 'POST',
       netlify: false, // true se usando Netlify Forms
       honeypot: true,
+      fields: [
+        { name: 'name', label: 'Nome', type: 'text', required: true, placeholder: 'Seu nome' },
+        { name: 'email', label: 'E-mail', type: 'email', required: true, placeholder: 'seu@email.com' },
+        { name: 'phone', label: 'WhatsApp/Telefone', type: 'tel', required: false, placeholder: '(11) 99999-9999' },
+        { name: 'subject', label: 'Assunto', type: 'select', required: true, options: [
+          { value: 'agendamento', label: 'Agendar sessão' },
+          { value: 'duvida', label: 'Dúvida sobre atendimento' },
+          { value: 'outro', label: 'Outro' },
+        ]},
+        { name: 'message', label: 'Mensagem', type: 'textarea', required: true, placeholder: 'Conte brevemente o que procura...', rows: 5 },
+      ],
       successMessage: 'Obrigado! Sua mensagem foi enviada. Retornaremos em breve via WhatsApp ou e-mail.',
       errorMessage: 'Ops, não foi possível enviar. Tente novamente ou fale direto pelo WhatsApp.',
     },
