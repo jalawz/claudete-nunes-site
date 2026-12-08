@@ -8,6 +8,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsappFloat.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
+import Analytics from '../components/Analytics.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import { webPageSchema, localBusinessSchema } from '../components/schema';
 import '../styles/global.css';
 
@@ -123,6 +125,9 @@ const localBizSchema = localBusinessSchema();
 
     <!-- Progressive enhancement flag (keeps content visible without JS) -->
     <script is:inline>document.documentElement.classList.add('js');</script>
+
+    <!-- Analytics (carregado após consentimento via CookieConsent) -->
+    <Analytics />
   </head>
   <body>
     <a href="#main" class="skip-link">Pular para o conteúdo principal</a>
@@ -138,5 +143,8 @@ const localBizSchema = localBusinessSchema();
     <WhatsAppFloat />
 
     <ScrollReveal />
+
+    <!-- Cookie Consent Banner (LGPD) -->
+    <CookieConsent />
   </body>
 </html>
