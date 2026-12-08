@@ -61,7 +61,18 @@ const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('is-open');
         menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Abrir menu');
       });
+    });
+
+    // Fechar com Escape e devolver foco ao botão
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('is-open')) {
+        navLinks.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Abrir menu');
+        menuBtn.focus();
+      }
     });
   }
 </script>
