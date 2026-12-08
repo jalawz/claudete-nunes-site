@@ -4,11 +4,17 @@
  */
 import { siteConfig, getWhatsAppUrl, getMapsUrl } from '../config/site';
 
-const { psychologist, contact, locations, footer, navigation, social } = siteConfig;
+const { psychologist, contact, locations, footer, navigation, social, consent } = siteConfig;
 const whatsappUrl = getWhatsAppUrl();
 const mapsUrl = getMapsUrl();
 const base = import.meta.env.BASE_URL;
 const year = new Date().getFullYear();
+
+const hasAnyAnalyticsId = Boolean(
+  siteConfig.analytics.plausibleDomain ||
+  siteConfig.analytics.gaMeasurementId ||
+  siteConfig.analytics.umamiWebsiteId
+);
 
 // Normaliza URL combinando base + href evitando barras duplas
 const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
@@ -82,6 +88,10 @@ const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
       <p class="disclaimer">{footer.disclaimer}</p>
       <p class="footer-privacy">
         <a href={joinUrl(base, '/privacidade/')}>Política de Privacidade</a>
+        {consent.enabled && hasAnyAnalyticsId && (
+          <span>|</span>
+          <button type="button" class="footer-cookie-prefs" onclick="window.dispatchEvent(new CustomEvent('open-cookie-preferences'))">Preferências de cookies</button>
+        )}
       </p>
     </div>
   </div>

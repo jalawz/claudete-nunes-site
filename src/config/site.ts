@@ -153,11 +153,6 @@ export const siteConfig = {
         description: 'Ajudam a entender como os visitantes interagem com o site (páginas visitadas, tempo de permanência).',
         required: false,
       },
-      marketing: {
-        name: 'Marketing',
-        description: 'Usados para exibir anúncios relevantes e medir eficácia de campanhas.',
-        required: false,
-      },
     },
     // Textos do banner
     texts: {

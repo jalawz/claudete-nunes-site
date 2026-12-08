@@ -7,78 +7,83 @@ import { siteConfig } from '../config/site';
 
 const { consent } = siteConfig;
 
-if (!consent.enabled) {
-  // Se desativado, não renderiza nada
-  // Cookie consent desativado via config
+// Só renderiza se habilitado E houver pelo menos um ID de analytics
+const hasAnyAnalyticsId = Boolean(
+  siteConfig.analytics.plausibleDomain ||
+  siteConfig.analytics.gaMeasurementId ||
+  siteConfig.analytics.umamiWebsiteId
+);
+
+if (!consent.enabled || !hasAnyAnalyticsId) {
+  // Não renderiza nada
 }
 
 const categories = consent.categories;
 const texts = consent.texts;
+const base = import.meta.env.BASE_URL;
 
 const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
 ---
 
-<!-- Banner fixo no rodapé -->
-<div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
-  <div class="cookie-container">
-    <div class="cookie-main">
-      <h3 id="cookie-title">{texts.title}</h3>
-      <p id="cookie-desc">{texts.description}</p>
-    </div>
+{consent.enabled && hasAnyAnalyticsId ? (
+  <>
+    <!-- Banner fixo no rodapé -->
+    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+      <div class="cookie-container">
+        <div class="cookie-main">
+          <h3 id="cookie-title">{texts.title}</h3>
+          <p id="cookie-desc">{texts.description}</p>
+        </div>
 
-    <div class="cookie-actions">
-      <button type="button" class="btn btn-ghost cookie-btn-secondary" id="cookie-reject">
-        {texts.rejectAll}
-      </button>
-      <button type="button" class="btn btn-primary" id="cookie-accept">
-        {texts.acceptAll}
-      </button>
-      <button type="button" class="btn btn-ghost cookie-btn-details" id="cookie-details-toggle" aria-expanded="false" aria-controls="cookie-details">
-        {texts.showDetails}
-      </button>
-    </div>
-  </div>
+        <div class="cookie-actions">
+          <button type="button" class="btn btn-ghost cookie-btn-secondary" id="cookie-reject">
+            {texts.rejectAll}
+          </button>
+          <button type="button" class="btn btn-primary" id="cookie-accept">
+            {texts.acceptAll}
+          </button>
+          <button type="button" class="btn btn-ghost cookie-btn-details" id="cookie-details-toggle" aria-expanded="false" aria-controls="cookie-details" data-show="{texts.showDetails}" data-hide="{texts.hideDetails}">
+            {texts.showDetails}
+          </button>
+        </div>
+      </div>
 
-  <!-- Modal de detalhes (expandível dentro do banner) -->
-  <details class="cookie-details" id="cookie-details" aria-hidden="true">
-    <summary class="cookie-details-summary" aria-label="{texts.showDetails}">
-      <span>{texts.showDetails}</span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-    </summary>
-    <div class="cookie-details-content">
-      {categoryKeys.map((key) => {
-        const cat = categories[key];
-        return (
-          <div class="cookie-category">
-            <div class="cookie-category-header">
-              <label>
-                <input
-                  type="checkbox"
-                  name="cookie-category"
-                  value={key}
-                  checked={cat.required}
-                  disabled={cat.required}
-                  aria-describedby={`cookie-desc-${key}`}
-                />
-                <div class="cookie-category-info">
-                  <strong>{cat.name}</strong>
-                  <span id={`cookie-desc-${key}`}>{cat.description}</span>
-                </div>
-              </label>
-              {cat.required && <span class="cookie-badge-required">Obrigatório</span>}
+      <!-- Detalhes (expandível dentro do banner) -->
+      <div class="cookie-details" id="cookie-details" hidden>
+        {categoryKeys.map((key) => {
+          const cat = categories[key];
+          return (
+            <div class="cookie-category">
+              <div class="cookie-category-header">
+                <label>
+                  <input
+                    type="checkbox"
+                    name="cookie-category"
+                    value={key}
+                    checked={cat.required}
+                    disabled={cat.required}
+                    aria-describedby={`cookie-desc-${key}`}
+                  />
+                  <div class="cookie-category-info">
+                    <strong>{cat.name}</strong>
+                    <span id={`cookie-desc-${key}`}>{cat.description}</span>
+                  </div>
+                </label>
+                {cat.required && <span class="cookie-badge-required">Obrigatório</span>}
+              </div>
             </div>
-          </div>
-        );
-      })}
-      <div class="cookie-details-footer">
-        <a href={texts.privacyUrl} target="_blank" rel="noopener noreferrer" class="cookie-privacy-link">
-          {texts.poweredBy}
-        </a>
-        <button type="button" class="btn btn-primary" id="cookie-save">{texts.savePreferences}</button>
+          );
+        })}
+        <div class="cookie-details-footer">
+          <a href={`${base}${texts.privacyUrl}`} class="cookie-privacy-link">
+            {texts.poweredBy}
+          </a>
+          <button type="button" class="btn btn-primary" id="cookie-save">{texts.savePreferences}</button>
+        </div>
       </div>
     </div>
-  </details>
-</div>
+  </>
+) : null}
 
 <style>
   .cookie-banner {
@@ -134,16 +139,6 @@ const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
     padding: 0.6rem 1rem;
   }
 
-  .cookie-btn-details svg {
-    transition: transform 0.2s var(--ease);
-    margin-left: 0.35rem;
-  }
-
-  .cookie-details[open] .cookie-btn-details svg {
-    transform: rotate(180deg);
-  }
-
-  /* Modal de detalhes */
   .cookie-details {
     margin-top: 1rem;
     padding-top: 1rem;
@@ -292,6 +287,9 @@ const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
     const details = document.getElementById('cookie-details');
     const categoryInputs = document.querySelectorAll('input[name="cookie-category"]');
 
+    const showText = detailsToggle?.dataset.show || 'Ver detalhes';
+    const hideText = detailsToggle?.dataset.hide || 'Ocultar detalhes';
+
     // Verifica se já tem consentimento válido
     function getStoredConsent() {
       try {
@@ -329,13 +327,13 @@ const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
 
     function showBanner() {
       banner.classList.add('is-visible');
-      // Foca primeiro botão para acessibilidade
-      acceptBtn?.focus();
     }
 
     function hideBanner() {
       banner.classList.remove('is-visible');
-      details?.removeAttribute('open');
+      details?.setAttribute('hidden', '');
+      detailsToggle?.setAttribute('aria-expanded', 'false');
+      if (detailsToggle) detailsToggle.textContent = showText;
     }
 
     // Inicialização
@@ -349,6 +347,11 @@ const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
         input.checked = existingConsent.categories?.[input.value] ?? false;
       });
     }
+
+    // Reabre preferências via evento disparado pelo Footer
+    window.addEventListener('open-cookie-preferences', () => {
+      showBanner();
+    });
 
     // Event listeners
     acceptBtn?.addEventListener('click', () => {
@@ -374,18 +377,22 @@ const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
 
     // Toggle detalhes
     detailsToggle?.addEventListener('click', () => {
-      const isOpen = details.toggleAttribute('open');
-      detailsToggle.setAttribute('aria-expanded', String(isOpen));
-      detailsToggle.querySelector('span').textContent = isOpen ? 'Ocultar detalhes' : 'Ver detalhes';
+      const isOpen = !details.hasAttribute('hidden');
+      if (isOpen) {
+        details.setAttribute('hidden', '');
+      } else {
+        details.removeAttribute('hidden');
+      }
+      detailsToggle.setAttribute('aria-expanded', String(!isOpen));
+      detailsToggle.textContent = !isOpen ? hideText : showText;
     });
 
-    // Fecha ao clicar fora (opcional - aqui não fazemos para não atrapalhar)
-    // Fechar com ESC
+    // Fechar detalhes com ESC
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && details?.hasAttribute('open')) {
-        details.removeAttribute('open');
+      if (e.key === 'Escape' && !details?.hasAttribute('hidden')) {
+        details.setAttribute('hidden', '');
         detailsToggle.setAttribute('aria-expanded', 'false');
-        detailsToggle.querySelector('span').textContent = 'Ver detalhes';
+        detailsToggle.textContent = showText;
       }
     });
   })();
