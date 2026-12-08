@@ -77,7 +77,7 @@ export const localBusinessSchema = () => ({
   description: `Psicóloga clínica com ${psychologist.experienceYears} anos de experiência. Terapia Cognitivo-Comportamental (TCC) para ansiedade, autoestima, depressão e conflitos. Atendimento online para todo o Brasil e presencial às quartas-feiras na Penha, Zona Leste SP.`,
   url: siteUrl,
   telephone: contact.telephone,
-  image: `${siteUrl}/images/claudete-hero.jpeg`,
+  image: `${siteUrl}/og-image.jpg`,
   logo: `${siteUrl}/logo.png`,
   address: {
     '@type': 'PostalAddress',
@@ -106,7 +106,6 @@ export const localBusinessSchema = () => ({
   knowsAbout: schema.knowsAbout,
   sameAs: [
     siteConfig.social?.instagram,
-    siteConfig.social?.whatsapp,
   ].filter(Boolean),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
