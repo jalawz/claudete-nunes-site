@@ -42,7 +42,7 @@ const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
           <button type="button" class="btn btn-primary" id="cookie-accept">
             {texts.acceptAll}
           </button>
-          <button type="button" class="btn btn-ghost cookie-btn-details" id="cookie-details-toggle" aria-expanded="false" aria-controls="cookie-details" data-show="{texts.showDetails}" data-hide="{texts.hideDetails}">
+          <button type="button" class="btn btn-ghost cookie-btn-details" id="cookie-details-toggle" aria-expanded="false" aria-controls="cookie-details" data-show={texts.showDetails} data-hide={texts.hideDetails}>
             {texts.showDetails}
           </button>
         </div>

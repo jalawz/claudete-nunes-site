@@ -419,7 +419,7 @@ const faqSchema = faqPageSchema(faq);
           <a href={whatsappUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
             Agendar pelo WhatsApp
           </a>
-          <a href="tel:{contact.telephone}" class="btn btn-outline-light">
+          <a href={`tel:${contact.telephoneE164}`} class="btn btn-outline-light">
             {contact.whatsapp.phoneFormatted}
           </a>
         </div>
