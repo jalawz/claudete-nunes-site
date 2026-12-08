@@ -231,6 +231,11 @@ const showForm = formConfig.enabled;
     gap: 0.5rem;
   }
 
+  /* Esconder elementos com atributo hidden (loading state do botão) */
+  [hidden] {
+    display: none !important;
+  }
+
   .spinner {
     animation: spin 1s linear infinite;
   }
