@@ -48,6 +48,9 @@ const base = import.meta.env.BASE_URL;
 const fullImageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
 const pageUrl = canonicalURL.startsWith('http') ? canonicalURL : `${siteUrl}${canonicalURL}`;
 
+// Bloquear indexação em versões de teste (GitHub Pages, etc.)
+const isPreview = base !== '/' || import.meta.env.PUBLIC_NOINDEX === 'true';
+
 // Schemas
 const pageSchema = webPageSchema({
   title,
@@ -78,7 +81,7 @@ const localBizSchema = localBusinessSchema();
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content={author} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={isPreview ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={pageUrl} />
     <link rel="sitemap" type="application/xml" href={`${base}sitemap-index.xml`} />
 
