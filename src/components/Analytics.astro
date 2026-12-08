@@ -7,84 +7,93 @@ import { siteConfig } from '../config/site';
 
 const { analytics } = siteConfig;
 
-// Serializa a config para injetar no script cliente
-const analyticsJSON = JSON.stringify(analytics);
+// Se nenhum ID configurado, não renderiza nada
+const hasAnyId = Boolean(
+  analytics.plausibleDomain ||
+  analytics.gaMeasurementId ||
+  analytics.umamiWebsiteId
+);
 ---
 
-<script is:inline>
-  // Analytics lazy-load baseado no consentimento
-  (function() {
-    const CONSENT_KEY = 'cookie-consent';
-    const CONSENT_VERSION = 1;
+{hasAnyId ? (
+  <script is:inline define:vars={{ analytics }}>
+    // Analytics lazy-load baseado no consentimento
+    (function() {
+      const CONSENT_KEY = 'cookie-consent';
+      const CONSENT_VERSION = 1;
 
-    // Config injetada no build time
-    const analytics = JSON.parse(decodeURIComponent(escape(atob('<ANALYTICS_CONFIG_BASE64>'))));
+      // Config injetada via define:vars do Astro
+      const cfg = analytics;
 
-    function getConsent() {
-      try {
-        const stored = localStorage.getItem(CONSENT_KEY);
-        if (!stored) return null;
-        const data = JSON.parse(stored);
-        if (data.version !== CONSENT_VERSION) return null;
-        return data;
-      } catch {
-        return null;
+      function getConsent() {
+        try {
+          const stored = localStorage.getItem(CONSENT_KEY);
+          if (!stored) return null;
+          const data = JSON.parse(stored);
+          if (data.version !== CONSENT_VERSION) return null;
+          return data;
+        } catch {
+          return null;
+        }
       }
-    }
 
-    function loadScript(src, attrs = {}) {
-      return new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = src;
-        Object.entries(attrs).forEach(([key, value]) => script.setAttribute(key, value));
-        script.onload = resolve;
-        script.onerror = reject;
-        document.head.appendChild(script);
-      });
-    }
-
-    async function initAnalytics() {
-      const consent = getConsent();
-      if (!consent || !consent.categories?.analytics) return;
-
-      // Plausible
-      if (analytics.plausibleDomain) {
-        await loadScript('https://plausible.io/js/script.js', {
-          'data-domain': analytics.plausibleDomain,
-          defer: true,
+      function loadScript(src, attrs = {}) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = src;
+          Object.entries(attrs).forEach(([key, value]) => script.setAttribute(key, value));
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
         });
       }
 
-      // Google Analytics (GA4)
-      if (analytics.gaMeasurementId) {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = gtag;
-        gtag('js', new Date());
-        gtag('config', analytics.gaMeasurementId);
+      async function initAnalytics() {
+        // Evita carregar duas vezes
+        if (window.__analyticsLoaded) return;
 
-        await loadScript(`https://www.googletagmanager.com/gtag/js?id=${analytics.gaMeasurementId}`, {
-          async: true,
-        });
+        const consent = getConsent();
+        if (!consent || !consent.categories?.analytics) return;
+
+        window.__analyticsLoaded = true;
+
+        // Plausible
+        if (cfg.plausibleDomain) {
+          await loadScript('https://plausible.io/js/script.js', {
+            'data-domain': cfg.plausibleDomain,
+            defer: true,
+          });
+        }
+
+        // Google Analytics (GA4)
+        if (cfg.gaMeasurementId) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', cfg.gaMeasurementId);
+
+          await loadScript(`https://www.googletagmanager.com/gtag/js?id=${cfg.gaMeasurementId}`, {
+            async: true,
+          });
+        }
+
+        // Umami
+        if (cfg.umamiWebsiteId) {
+          await loadScript('https://cloud.umami.is/script.js', {
+            'data-website-id': cfg.umamiWebsiteId,
+            async: true,
+          });
+        }
       }
 
-      // Umami
-      if (analytics.umamiWebsiteId) {
-        await loadScript('https://cloud.umami.is/script.js', {
-          'data-website-id': analytics.umamiWebsiteId,
-          async: true,
-        });
+      // Se já tem consentimento, carrega imediatamente
+      if (getConsent()?.categories?.analytics) {
+        initAnalytics();
       }
-    }
 
-    // Se já tem consentimento, carrega imediatamente
-    if (getConsent()?.categories?.analytics) {
-      initAnalytics();
-    }
-
-    // Escuta mudanças de consentimento (quando usuário clica no banner)
-    window.addEventListener('cookie-consent-changed', initAnalytics);
-  })();
-</script>
-
-<script is:inline set:html={`document.currentScript.remove(); const analytics = JSON.parse(decodeURIComponent(escape(atob('${btoa(unescape(encodeURIComponent(analyticsJSON)))}'))));`}></script>
+      // Escuta mudanças de consentimento (quando usuário clica no banner)
+      window.addEventListener('cookie-consent-changed', initAnalytics);
+    })();
+  </script>
+) : null}
