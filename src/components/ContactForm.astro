@@ -3,9 +3,9 @@
  * Contact Form - Formulário de contato (Formspree / Netlify Forms / custom endpoint)
  * Configurável via siteConfig.contact.form
  */
-import { siteConfig } from '../config/site';
+import { siteConfig, getWhatsAppUrl } from '../config/site';
 
-const { contact, psychologist } = siteConfig;
+const { contact } = siteConfig;
 
 // Configuração do formulário (adicionar ao siteConfig se quiser usar)
 const formConfig = contact.form || {
@@ -32,6 +32,8 @@ const formConfig = contact.form || {
 const { endpoint, method, netlify, honeypot, fields, successMessage, errorMessage } = formConfig;
 
 const showForm = formConfig.enabled;
+const whatsappUrl = getWhatsAppUrl();
+const base = import.meta.env.BASE_URL;
 ---
 
 {showForm ? (
@@ -39,15 +41,20 @@ const showForm = formConfig.enabled;
   class="contact-form"
   action={endpoint}
   method={method}
+  data-endpoint={endpoint}
+  data-success={successMessage}
+  data-error={errorMessage}
   data-netlify={netlify ? 'true' : undefined}
-  data-netlify-honeypot={honeypot ? 'bot-field' : undefined}
   novalidate
 >
   {netlify && honeypot && (
     <input type="hidden" name="bot-field" value="" style="display: none;" aria-hidden="true" tabindex="-1" autocomplete="off" />
   )}
+  {!netlify && honeypot && (
+    <input type="hidden" name="_gotcha" value="" style="display: none;" aria-hidden="true" tabindex="-1" autocomplete="off" />
+  )}
 
-  <input type="hidden" name="form-name" value="contact" />
+  {!netlify && <input type="hidden" name="form-name" value="contact" />}
 
   <div class="form-grid">
     {fields.map((field) => (
@@ -64,6 +71,7 @@ const showForm = formConfig.enabled;
           <textarea
             id={field.name}
             name={field.name}
+            class="full-width"
             rows={field.rows || 4}
             placeholder={field.placeholder}
             required={field.required}
@@ -77,7 +85,7 @@ const showForm = formConfig.enabled;
             placeholder={field.placeholder}
             required={field.required}
             aria-required={field.required}
-            autocomplete={field.name === 'email' ? 'email' : field.name === 'name' ? 'name' : field.name === 'tel' ? 'tel' : 'off'}
+            autocomplete={field.name === 'email' ? 'email' : field.name === 'name' ? 'name' : field.name === 'phone' ? 'tel' : 'off'}
           />
         )}
         <span class="form-error" aria-live="polite"></span>
@@ -86,6 +94,20 @@ const showForm = formConfig.enabled;
   </div>
 
   <div class="form-actions">
+    <div class="form-field consent-checkbox">
+      <input
+        type="checkbox"
+        id="consent-lgpd"
+        name="consent-lgpd"
+        required
+        aria-required="true"
+      />
+      <label for="consent-lgpd">
+        Li e concordo com a <a href={`${base}/privacidade/`} target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e autorizo o uso dos meus dados para retorno do contato.
+      </label>
+      <span class="form-error" aria-live="polite"></span>
+    </div>
+
     <button type="submit" class="btn btn-primary">
       <span class="btn-text">Enviar mensagem</span>
       <span class="btn-loading" hidden>
@@ -93,16 +115,12 @@ const showForm = formConfig.enabled;
         Enviando...
       </span>
     </button>
-    <p class="form-note">Ou <a href="https://wa.me/5511981847166?text=Ol%C3%A1%20Claudete%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o" target="_blank" rel="noopener noreferrer">fale direto pelo WhatsApp</a></p>
+    <p class="form-note">Ou <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">fale direto pelo WhatsApp</a></p>
   </div>
 
   <div class="form-status" role="status" aria-live="polite" hidden></div>
 </form>
-) : (
-<p style="padding: 2rem; text-align: center; color: var(--muted); background: var(--cream); border-radius: var(--radius-lg); border: 1px solid var(--border);">
-  Formulário desativado — configure <code>contact.form.enabled: true</code> no siteConfig e defina um <code>endpoint</code>.
-</p>
-)}
+) : null}
 
 <style>
   .contact-form {
@@ -292,6 +310,10 @@ const showForm = formConfig.enabled;
 
     if (!form) return;
 
+    const endpoint = form.dataset.endpoint || '';
+    const successMessage = form.dataset.success || '';
+    const errorMessage = form.dataset.error || '';
+
     // Validação simples no cliente
     function validateField(field) {
       const errorEl = field.parentElement?.querySelector('.form-error');
@@ -327,7 +349,7 @@ const showForm = formConfig.enabled;
       // Impede o submit nativo sempre — nunca sai da página
       e.preventDefault();
 
-      // Validação completa
+      // Validação completa (inclui checkbox LGPD)
       let allValid = true;
       form.querySelectorAll('input, select, textarea').forEach((field) => {
         if (!validateField(field)) allValid = false;
@@ -338,9 +360,6 @@ const showForm = formConfig.enabled;
         firstInvalid?.focus();
         return;
       }
-
-      // Endpoint do formulário (usa o configurado no siteConfig)
-      const endpoint = 'https://formspree.io/f/moewvwyr';
 
       // Loading state
       submitBtn.disabled = true;
@@ -360,6 +379,13 @@ const showForm = formConfig.enabled;
           showStatus(successMessage, 'success');
           form.reset();
         } else {
+          // Tenta ler erros do Formspree, mas mostra mensagem amigável
+          try {
+            const errorBody = await response.json();
+            console.error('Formspree error:', errorBody.errors || errorBody);
+          } catch (_) {
+            // ignora se não for JSON
+          }
           throw new Error('Erro no envio');
         }
       } catch (err) {
