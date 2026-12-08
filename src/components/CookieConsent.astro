@@ -1,0 +1,392 @@
+---
+/**
+ * Cookie Consent Banner - LGPD compliant
+ * Banner inferior + modal de detalhes
+ */
+import { siteConfig } from '../config/site';
+
+const { consent } = siteConfig;
+
+if (!consent.enabled) {
+  // Se desativado, não renderiza nada
+  // Cookie consent desativado via config
+}
+
+const categories = consent.categories;
+const texts = consent.texts;
+
+const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
+---
+
+<!-- Banner fixo no rodapé -->
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+  <div class="cookie-container">
+    <div class="cookie-main">
+      <h3 id="cookie-title">{texts.title}</h3>
+      <p id="cookie-desc">{texts.description}</p>
+    </div>
+
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-ghost cookie-btn-secondary" id="cookie-reject">
+        {texts.rejectAll}
+      </button>
+      <button type="button" class="btn btn-primary" id="cookie-accept">
+        {texts.acceptAll}
+      </button>
+      <button type="button" class="btn btn-ghost cookie-btn-details" id="cookie-details-toggle" aria-expanded="false" aria-controls="cookie-details">
+        {texts.showDetails}
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal de detalhes (expandível dentro do banner) -->
+  <details class="cookie-details" id="cookie-details" aria-hidden="true">
+    <summary class="cookie-details-summary" aria-label="{texts.showDetails}">
+      <span>{texts.showDetails}</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="cookie-details-content">
+      {categoryKeys.map((key) => {
+        const cat = categories[key];
+        return (
+          <div class="cookie-category">
+            <div class="cookie-category-header">
+              <label>
+                <input
+                  type="checkbox"
+                  name="cookie-category"
+                  value={key}
+                  checked={cat.required}
+                  disabled={cat.required}
+                  aria-describedby={`cookie-desc-${key}`}
+                />
+                <div class="cookie-category-info">
+                  <strong>{cat.name}</strong>
+                  <span id={`cookie-desc-${key}`}>{cat.description}</span>
+                </div>
+              </label>
+              {cat.required && <span class="cookie-badge-required">Obrigatório</span>}
+            </div>
+          </div>
+        );
+      })}
+      <div class="cookie-details-footer">
+        <a href={texts.privacyUrl} target="_blank" rel="noopener noreferrer" class="cookie-privacy-link">
+          {texts.poweredBy}
+        </a>
+        <button type="button" class="btn btn-primary" id="cookie-save">{texts.savePreferences}</button>
+      </div>
+    </div>
+  </details>
+</div>
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(100%);
+    transition: transform 0.4s var(--ease);
+  }
+
+  .cookie-banner.is-visible {
+    transform: translateY(0);
+  }
+
+  .cookie-container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: clamp(1rem, 2vw, 1.5rem) clamp(1rem, 3vw, 2rem);
+  }
+
+  .cookie-main {
+    max-width: 640px;
+    margin-bottom: 1rem;
+  }
+
+  .cookie-main h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .cookie-main p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .cookie-btn-details {
+    font-size: 0.85rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .cookie-btn-details svg {
+    transition: transform 0.2s var(--ease);
+    margin-left: 0.35rem;
+  }
+
+  .cookie-details[open] .cookie-btn-details svg {
+    transform: rotate(180deg);
+  }
+
+  /* Modal de detalhes */
+  .cookie-details {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    animation: slideDown 0.3s var(--ease);
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cookie-details-content {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .cookie-category {
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  .cookie-category-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cookie-category-header label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  .cookie-category-header input[type="checkbox"] {
+    margin-top: 0.15rem;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .cookie-category-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .cookie-category-info strong {
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .cookie-category-info span {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .cookie-badge-required {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    background: var(--primary-100);
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    margin-top: 0.1rem;
+  }
+
+  .cookie-details-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    margin-top: 0.5rem;
+  }
+
+  .cookie-privacy-link {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: underline;
+  }
+
+  .cookie-privacy-link:hover {
+    color: var(--accent);
+  }
+
+  /* Mobile: banner ocupa tela toda */
+  @media (max-width: 620px) {
+    .cookie-banner {
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      box-shadow: 0 -4px 24px rgba(16, 32, 28, 0.15);
+    }
+
+    .cookie-container {
+      padding: 1rem;
+    }
+
+    .cookie-actions {
+      width: 100%;
+      justify-content: stretch;
+    }
+
+    .cookie-actions button {
+      flex: 1;
+      text-align: center;
+    }
+
+    .cookie-btn-details {
+      order: 3;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-banner,
+    .cookie-details {
+      animation: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const CONSENT_KEY = 'cookie-consent';
+    const CONSENT_VERSION = 1;
+
+    const banner = document.getElementById('cookie-banner');
+    const acceptBtn = document.getElementById('cookie-accept');
+    const rejectBtn = document.getElementById('cookie-reject');
+    const saveBtn = document.getElementById('cookie-save');
+    const detailsToggle = document.getElementById('cookie-details-toggle');
+    const details = document.getElementById('cookie-details');
+    const categoryInputs = document.querySelectorAll('input[name="cookie-category"]');
+
+    // Verifica se já tem consentimento válido
+    function getStoredConsent() {
+      try {
+        const stored = localStorage.getItem(CONSENT_KEY);
+        if (!stored) return null;
+        const data = JSON.parse(stored);
+        if (data.version !== CONSENT_VERSION) return null;
+        return data;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveConsent(categories) {
+      const data = {
+        version: CONSENT_VERSION,
+        timestamp: new Date().toISOString(),
+        categories,
+      };
+      localStorage.setItem(CONSENT_KEY, JSON.stringify(data));
+
+      // Dispara evento para Analytics carregar
+      window.dispatchEvent(new CustomEvent('cookie-consent-changed'));
+    }
+
+    function getCategoriesFromForm() {
+      const cats = {};
+      categoryInputs.forEach((input) => {
+        cats[input.value] = input.checked;
+      });
+      // Necessários sempre true
+      cats.necessary = true;
+      return cats;
+    }
+
+    function showBanner() {
+      banner.classList.add('is-visible');
+      // Foca primeiro botão para acessibilidade
+      acceptBtn?.focus();
+    }
+
+    function hideBanner() {
+      banner.classList.remove('is-visible');
+      details?.removeAttribute('open');
+    }
+
+    // Inicialização
+    const existingConsent = getStoredConsent();
+    if (!existingConsent) {
+      // Pequeno delay para não conflitar com carregamento inicial
+      setTimeout(showBanner, 500);
+    } else {
+      // Marca checkboxes conforme consentimento salvo
+      categoryInputs.forEach((input) => {
+        input.checked = existingConsent.categories?.[input.value] ?? false;
+      });
+    }
+
+    // Event listeners
+    acceptBtn?.addEventListener('click', () => {
+      const allCategories = {};
+      categoryInputs.forEach((input) => {
+        allCategories[input.value] = true;
+      });
+      allCategories.necessary = true;
+      saveConsent(allCategories);
+      hideBanner();
+    });
+
+    rejectBtn?.addEventListener('click', () => {
+      // Apenas necessários
+      saveConsent({ necessary: true });
+      hideBanner();
+    });
+
+    saveBtn?.addEventListener('click', () => {
+      saveConsent(getCategoriesFromForm());
+      hideBanner();
+    });
+
+    // Toggle detalhes
+    detailsToggle?.addEventListener('click', () => {
+      const isOpen = details.toggleAttribute('open');
+      detailsToggle.setAttribute('aria-expanded', String(isOpen));
+      detailsToggle.querySelector('span').textContent = isOpen ? 'Ocultar detalhes' : 'Ver detalhes';
+    });
+
+    // Fecha ao clicar fora (opcional - aqui não fazemos para não atrapalhar)
+    // Fechar com ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && details?.hasAttribute('open')) {
+        details.removeAttribute('open');
+        detailsToggle.setAttribute('aria-expanded', 'false');
+        detailsToggle.querySelector('span').textContent = 'Ver detalhes';
+      }
+    });
+  })();
+</script>

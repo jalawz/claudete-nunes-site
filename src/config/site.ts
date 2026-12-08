@@ -31,6 +31,16 @@ export const siteConfig = {
     },
     telephone: '+55-11-98184-7166',
     email: '', // opcional
+    // Formulário de contato (configure endpoint para ativar)
+    form: {
+      enabled: false, // mude para true e configure endpoint
+      endpoint: '', // ex: 'https://formspree.io/f/xxxxxxx' ou '/api/contact'
+      method: 'POST',
+      netlify: false, // true se usando Netlify Forms
+      honeypot: true,
+      successMessage: 'Obrigado! Sua mensagem foi enviada. Retornaremos em breve via WhatsApp ou e-mail.',
+      errorMessage: 'Ops, não foi possível enviar. Tente novamente ou fale direto pelo WhatsApp.',
+    },
   },
 
   // Endereços
@@ -114,6 +124,41 @@ export const siteConfig = {
     plausibleDomain: '', // ex: 'claudetenunes.com'
     gaMeasurementId: '', // ex: 'G-XXXXXXXXXX'
     umamiWebsiteId: '', // ex: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+  },
+
+  // LGPD / Consentimento de cookies
+  consent: {
+    enabled: true,
+    // Categorias de cookies
+    categories: {
+      necessary: {
+        name: 'Necessários',
+        description: 'Essenciais para o funcionamento do site (navegação, acesso a áreas seguras). Não podem ser desativados.',
+        required: true,
+      },
+      analytics: {
+        name: 'Analytics',
+        description: 'Ajudam a entender como os visitantes interagem com o site (páginas visitadas, tempo de permanência).',
+        required: false,
+      },
+      marketing: {
+        name: 'Marketing',
+        description: 'Usados para exibir anúncios relevantes e medir eficácia de campanhas.',
+        required: false,
+      },
+    },
+    // Textos do banner
+    texts: {
+      title: 'Preferências de cookies',
+      description: 'Este site usa cookies para melhorar sua experiência. Alguns são essenciais, outros nos ajudam a analisar o uso do site. Você pode aceitar todos ou configurar suas preferências.',
+      acceptAll: 'Aceitar todos',
+      rejectAll: 'Rejeitar não essenciais',
+      savePreferences: 'Salvar preferências',
+      showDetails: 'Ver detalhes',
+      hideDetails: 'Ocultar detalhes',
+      poweredBy: 'Política de privacidade',
+      privacyUrl: '/privacidade/',
+    },
   },
 
   // PWA
