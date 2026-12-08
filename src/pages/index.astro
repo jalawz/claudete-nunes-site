@@ -1298,7 +1298,7 @@ const faqSchema = faqPageSchema(faq);
   /* ===== Formulário de contato ===== */
   .contact-grid {
     display: grid;
-    grid-template-columns: 1fr 0.92fr 1fr;
+    grid-template-columns: 1fr 0.92fr;
     gap: clamp(2.5rem, 5vw, 4.5rem);
     align-items: start;
   }
@@ -1309,6 +1309,8 @@ const faqSchema = faqPageSchema(faq);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
     overflow: visible;
+    grid-column: 1 / -1;
+    margin-top: 1.5rem;
   }
 
   .contact-form-wrapper > * {
