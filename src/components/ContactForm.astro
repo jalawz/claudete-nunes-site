@@ -157,27 +157,6 @@ const privacyHref = `${base.replace(/\/$/, '')}/privacidade/`;
     grid-column: 1 / -1;
   }
 
-  .consent-checkbox {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-  }
-
-  .consent-checkbox label {
-    font-weight: 400;
-    font-size: 0.86rem;
-    color: var(--muted);
-    margin: 0;
-  }
-
-  .consent-checkbox input[type="checkbox"] {
-    margin-top: 0.2rem;
-    width: 18px;
-    height: 18px;
-    accent-color: var(--accent);
-    flex-shrink: 0;
-  }
-
   .form-field label {
     font-size: 0.88rem;
     font-weight: 600;
@@ -200,6 +179,35 @@ const privacyHref = `${base.replace(/\/$/, '')}/privacidade/`;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+  }
+
+  .form-field.consent-checkbox {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.4rem 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  .form-field.consent-checkbox label {
+    flex: 1;
+    font-weight: 400;
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .form-field.consent-checkbox input[type="checkbox"] {
+    padding: 0;
+    margin-top: 0.2rem;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .form-field.consent-checkbox .form-error {
+    flex-basis: 100%;
   }
 
   .form-field input:hover,
