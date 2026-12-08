@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BASE_PATH: /${{ github.event.repository.name }}/
+      PUBLIC_NOINDEX: "true"
     steps:
       - name: Checkout
         uses: actions/checkout@v7

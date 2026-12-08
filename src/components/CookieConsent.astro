@@ -75,7 +75,7 @@ const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
           );
         })}
         <div class="cookie-details-footer">
-          <a href={`${base}${texts.privacyUrl}`} class="cookie-privacy-link">
+          <a href={`${base.replace(/\/$/, '')}${texts.privacyUrl}`} class="cookie-privacy-link">
             {texts.poweredBy}
           </a>
           <button type="button" class="btn btn-primary" id="cookie-save">{texts.savePreferences}</button>
@@ -280,6 +280,8 @@ const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
     const CONSENT_VERSION = 1;
 
     const banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+
     const acceptBtn = document.getElementById('cookie-accept');
     const rejectBtn = document.getElementById('cookie-reject');
     const saveBtn = document.getElementById('cookie-save');
@@ -389,7 +391,7 @@ const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
 
     // Fechar detalhes com ESC
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !details?.hasAttribute('hidden')) {
+      if (e.key === 'Escape' && details && !details.hasAttribute('hidden')) {
         details.setAttribute('hidden', '');
         detailsToggle.setAttribute('aria-expanded', 'false');
         detailsToggle.textContent = showText;

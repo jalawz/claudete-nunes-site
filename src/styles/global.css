@@ -554,6 +554,33 @@ section {
 
 .footer-bottom .disclaimer { font-size: 0.78rem; max-width: 52ch; }
 
+.footer-privacy {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+}
+
+.footer-privacy a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.footer-cookie-prefs {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  opacity: 0.7;
+}
+
+.footer-cookie-prefs:hover {
+  opacity: 1;
+}
+
 /* ============================================================
    WHATSAPP FLOAT BUTTON
    ============================================================ */

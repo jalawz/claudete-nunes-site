@@ -89,8 +89,10 @@ const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
       <p class="footer-privacy">
         <a href={joinUrl(base, '/privacidade/')}>Política de Privacidade</a>
         {consent.enabled && hasAnyAnalyticsId && (
-          <span>|</span>
-          <button type="button" class="footer-cookie-prefs" onclick="window.dispatchEvent(new CustomEvent('open-cookie-preferences'))">Preferências de cookies</button>
+          <>
+            <span aria-hidden="true">|</span>
+            <button type="button" class="footer-cookie-prefs" onclick="window.dispatchEvent(new CustomEvent('open-cookie-preferences'))">Preferências de cookies</button>
+          </>
         )}
       </p>
     </div>

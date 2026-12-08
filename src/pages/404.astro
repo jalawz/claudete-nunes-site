@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { siteConfig, getWhatsAppUrl } from '../config/site';
+import { getWhatsAppUrl } from '../config/site';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 
 const base = import.meta.env.BASE_URL;
@@ -37,11 +37,11 @@ const whatsappUrl = getWhatsAppUrl();
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
               <path d="M8 21h8"></path>
               <path d="M12 17v4"></path>
+            </svg>
+            Psicóloga Online
+          </a>
           <a href={whatsappUrl} class="btn btn-outline" target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={20} fill="#25D366" />
-            WhatsApp
-          </a>
-            </svg>
             WhatsApp
           </a>
         </div>
