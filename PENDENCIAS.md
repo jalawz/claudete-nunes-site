@@ -125,6 +125,23 @@ Integrar Calendly / Cal.com / Nylas no lugar do WhatsApp direto.
 
 ---
 
+## 🐛 Correções Críticas Aplicadas (doc prompt-correcoes.md)
+
+| Item | Status | O que foi corrigido |
+|------|--------|---------------------|
+| 1. Formulário de contato | ✅ | successMessage/errorMessage via data-\*, endpoint sem hardcode, honeypot _gotcha, checkbox LGPD obrigatório, autocomplete do telefone, link WhatsApp via getWhatsAppUrl, textarea full-width, fallback silencioso, envio via fetch sem sair da página |
+| 2. Analytics | ✅ | Remove placeholder base64 (InvalidCharacterError), define:vars do Astro, flag __analyticsLoaded contra carregamento duplo, não renderiza sem IDs |
+| 3. Banner cookies LGPD | ✅ | Remove details/summary duplicado, div#cookie-details controlada por botão, textContent em vez de querySelector('span'), textos via data-\*, sem acceptBtn.focus(), renderiza só se há analytics, link privacidade com BASE_URL, botão Preferências de cookies no Footer, remove categoria Marketing |
+| 4. Página de Privacidade | ✅ | src/pages/privacidade.astro criada com Layout, conteúdo LGPD (art. 18, sigilo, dados coletados, terceiros, direitos), link no footer e sitemap |
+| 5. Atributos com aspas | ✅ | href tel em template literal (index.astro + Footer), data-\* sem aspas no CookieConsent |
+| 6. Ícone do WhatsApp | ✅ | Componente WhatsAppIcon.astro com path oficial do Simple Icons, substituído em 3 locais, fill personalizável |
+| 7. Valores hardcoded/schema | ✅ | Schema usa /og-image.jpg, remove WhatsApp do sameAs, manifest sem maskable, remove meta keywords e RSS, apaga rss.xml.js, remove deps não usadas |
+| 8. Header mobile | ✅ | Fecha com Escape + devolve foco, restaura aria-label ao fechar por clique em link |
+| 9. Fontes self-hosted | ✅ | @fontsource-variable/fraunces + manrope, remove Google Fonts, variáveis CSS atualizadas, remove Google Fonts da política de privacidade |
+| 10. Bloquear indexação | ✅ | isPreview via BASE_URL/PUBLIC_NOINDEX, meta robots noindex no preview |
+
+---
+
 ## 🚀 Como Continuar
 
 ```bash
