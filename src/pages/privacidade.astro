@@ -1,0 +1,107 @@
+<!-- TODO: revisar texto com a profissional -->
+---
+/**
+ * Página de Política de Privacidade (LGPD)
+ */
+import Layout from '../layouts/Layout.astro';
+import { siteConfig, getWhatsAppUrl } from '../config/site';
+
+const { psychologist, contact } = siteConfig;
+
+const base = import.meta.env.BASE_URL;
+const whatsappUrl = getWhatsAppUrl();
+---
+
+<Layout
+  title={`Política de Privacidade — ${siteConfig.name}`}
+  description="Política de privacidade e tratamento de dados pessoais conforme a LGPD."
+  canonicalURL="/privacidade/"
+  image="/og-image.jpg"
+>
+
+  <section class="container" style="padding: clamp(2rem, 4vw, 4rem) 0;">
+    <h1>Política de Privacidade</h1>
+    <p><em>Última atualização: {new Date().toLocaleDateString('pt-BR')}</em></p>
+
+    <h2>1. Quem é o controlador dos seus dados</h2>
+    <p>
+      O controlador dos dados pessoais coletados neste site é <strong>{psychologist.name}</strong>, psicóloga clínica, CRP {psychologist.crp}, atendimento com base na Terapia Cognitivo-Comportamental (TCC).
+    </p>
+
+    <h2>2. Quais dados coletamos</h2>
+    <ul>
+      <li><strong>Formulário de contato:</strong> nome, e-mail, telefone/WhatsApp, assunto e mensagem. Esses dados são enviados diretamente para o seu e-mail via <strong>Formspree</strong>.</li>
+      <li><strong>WhatsApp:</strong> ao clicar no botão de WhatsApp, você é redirecionado para o aplicativo/web do WhatsApp. A conversa ocorre diretamente entre você e {psychologist.name}, fora deste site.</li>
+      <li><strong>Cookies de consentimento:</strong> sua preferência de cookies é armazenada localmente no seu navegador (<code>localStorage</code>) para não exibir o banner novamente em visitas futuras.</li>
+      <li><strong>Analytics:</strong> apenas se você consentir, dados de navegação podem ser enviados para o provedor de analytics configurado.</li>
+    </ul>
+
+    <h2>3. Finalidade do tratamento</h2>
+    <p>
+      Seus dados são usados para <strong>responder ao seu contato</strong> e <strong>agendar sessões de psicoterapia</strong> (presencial ou online). Não usamos seus dados para marketing, não vendemos nem compartilhamos com terceiros, exceto os operadores listados abaixo.
+    </p>
+
+    <h2>4. Operadores terceiros</h2>
+    <ul>
+      <li><strong>Formspree:</strong> envio de mensagens do formulário de contato.</li>
+      <li><strong>Google Fonts:</strong> carregamento de tipografia do site.</li>
+      <li><strong>Analytics:</strong> apenas com seu consentimento, via banner de cookies.</li>
+    </ul>
+
+    <h2>5. Seus direitos (LGPD — Art. 18)</h2>
+    <p>
+      Você pode, a qualquer momento: confirmar a existência de tratamento, acessar seus dados, corrigir dados incompletos, solicitar anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos, revogar o consentimento e se opor ao tratamento.
+    </p>
+    <p>
+      Para exercer seus direitos, entre em contato pelo WhatsApp: <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{contact.whatsapp.phoneFormatted}</a>.
+    </p>
+
+    <h2>6. Sigilo profissional</h2>
+    <p>
+      Todo o atendimento é regido pelo <strong>Código de Ética do Psicólogo</strong>, que garante o sigilo profissional sobre tudo o que for conversado em sessão, dentro dos limites previstos na legislação.
+    </p>
+
+    <h2>7. Contato</h2>
+    <p>
+      Dúvidas sobre esta política ou sobre seus dados: fale conosco pelo WhatsApp
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{contact.whatsapp.phoneFormatted}</a>.
+    </p>
+
+  </section>
+
+</Layout>
+
+<style>
+  section h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  section h2 {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--primary);
+  }
+  section p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  section ul {
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    padding-left: 1.25rem;
+  }
+  section li {
+    margin-bottom: 0.5rem;
+  }
+  section a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  section a:hover {
+    color: var(--primary);
+  }
+</style>

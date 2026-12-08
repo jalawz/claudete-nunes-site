@@ -30,6 +30,7 @@ export const siteConfig = {
       messageOnline: 'Olá Claudete, gostaria de agendar uma sessão online',
     },
     telephone: '+55-11-98184-7166',
+    telephoneE164: '+5511981847166',
     email: '', // opcional
     // Formulário de contato (Formspree configurado)
     form: {

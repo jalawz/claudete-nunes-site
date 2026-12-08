@@ -49,7 +49,7 @@ const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
           <p><strong>Presencial:</strong> {locations.presencial.days} na {locations.presencial.neighborhood}, {locations.presencial.zone} — {locations.presencial.city}/{locations.presencial.state}</p>
           <p><strong>{locations.guarulhos.city}:</strong> {locations.guarulhos.note}</p>
           <p><strong>Online:</strong> {locations.online.note}</p>
-          <p><a href="tel:{contact.telephone}">{contact.whatsapp.phoneFormatted}</a></p>
+          <p><a href={`tel:${contact.telephoneE164}`}>{contact.whatsapp.phoneFormatted}</a></p>
         </address>
       </div>
 
@@ -80,6 +80,9 @@ const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
     <div class="footer-bottom">
       <p>&copy; {year} {psychologist.name} — Psicologia. Todos os direitos reservados.</p>
       <p class="disclaimer">{footer.disclaimer}</p>
+      <p class="footer-privacy">
+        <a href={joinUrl(base, '/privacidade/')}>Política de Privacidade</a>
+      </p>
     </div>
   </div>
 </footer>

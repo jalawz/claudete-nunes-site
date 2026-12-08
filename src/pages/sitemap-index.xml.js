@@ -5,6 +5,7 @@ export async function GET({ site }) {
   const pages = [
     { url: '/', changefreq: 'weekly', priority: 1.0 },
     { url: '/psicologaonline/', changefreq: 'monthly', priority: 0.9 },
+    { url: '/privacidade/', changefreq: 'yearly', priority: 0.5 },
   ];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
