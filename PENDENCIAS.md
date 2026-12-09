@@ -161,6 +161,15 @@ gh pr create --title "config: Formspree endpoint" --body "..."
 
 ---
 
+## ⚠️ Pré-produção / Domínio oficial (não técnico)
+
+Antes de substituir o Wix e apontar o DNS para `claudetenunes.com`:
+
+1. **Revisão de texto** — A Claudete deve revisar `src/pages/privacidade.astro` e confirmar com o CRP a seção de avaliações do Google (índice 4 do PENDENCIAS.md original).
+2. **DNS / e-mail** — Antes de trocar o DNS, anotar as URLs antigas do sitemap do Wix e os registros MX de e-mail, para não perder atendimento nem tráfego existente.
+
+---
+
 ## 📁 Arquivos-chave para Lembrar
 
 | Arquivo | Função |
