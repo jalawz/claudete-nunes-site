@@ -8,7 +8,7 @@
     "preview": "astro preview",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "deploy": "astro build && npx netlify deploy --prod --dir=dist"
+    "deploy": "astro build && rsync -az --delete -e \"ssh -i $HOME/.ssh/id_ed25519\" dist/ ubuntu@144.22.239.47:/var/www/claudete/"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",

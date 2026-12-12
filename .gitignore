@@ -9,6 +9,7 @@ dist/
 
 # Documentação interna da instância (não versionar)
 INSTANCIA.md
+ACESSO-VPS.md
 
 # Playwright
 playwright-report/

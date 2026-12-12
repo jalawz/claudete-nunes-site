@@ -1,37 +1,19 @@
 # 📋 Pendências e Próximos Passos
 
+> **Atualizado em 12/12/2026.** Site em produção na VPS Oracle:
+> https://144.22.239.47.sslip.io (HTTPS provisório via sslip.io).
+> Infraestrutura completa: `INSTANCIA.md` · Acesso à VPS: `ACESSO-VPS.md` (ambos fora do git).
+
 ## 🔴 Prioridade Alta
 
-### 1. Configurar Formspree (Formulário de Contato)
+### 1. Formspree (Formulário de Contato) — código pronto, falta confirmar
 **Arquivo:** `src/config/site.ts` → `contact.form`
 
-```typescript
-contact: {
-  form: {
-    enabled: true,                    // ← MUDAR PARA true
-    endpoint: 'https://formspree.io/f/SEU_FORM_ID',  // ← COLE AQUI
-    method: 'POST',
-    netlify: false,
-    honeypot: true,
-    // campos já configurados
-  },
-},
-```
+✅ **Já configurado no código:** `enabled: true` e endpoint real
+`https://formspree.io/f/moewvwyr` (testes E2E passam com mock).
 
-**Como obter o endpoint:**
-1. Acesse https://formspree.io/ → crie conta gratuita
-2. "New Form" → nomeie (ex: `claudete-contato`)
-3. Copie o **Form ID** (ex: `xaybqznp`)
-4. Endpoint = `https://formspree.io/f/xaybqznp`
-
-**Alternativa Netlify Forms** (se deploy na Netlify):
-```typescript
-form: {
-  enabled: true,
-  endpoint: '',
-  netlify: true,   // ← true
-}
-```
+- [ ] **Confirmar no painel do Formspree** que o formulário `moewvwyr` está ativo
+      e recebe mensagens (fazer **um envio real de teste** pelo site).
 
 ---
 
@@ -46,31 +28,32 @@ PUBLIC_UMAMI_WEBSITE_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 ```
 Ou preencher direto no `src/config/site.ts`. Deixe vazio se não for usar aquele provider.
 
+✅ Código pronto (lê as envs no build). ⏳ **Falta definir o ID real** — em produção
+os três estão vazios (o banner LGPD só aparece com pelo menos um ID configurado).
+
 ---
 
 ## 🟡 Prioridade Média
 
-### 3. Página de Privacidade (`/privacidade/`)
-O banner LGPD linka para `/privacidade/` (via `consent.texts.privacyUrl`).
+### 3. Página de Privacidade (`/privacidade/`) ✅ criada
+`src/pages/privacidade.astro` existe, com conteúdo LGPD completo (controlador, dados
+coletados, finalidade, operadores, direitos art. 18 e sigilo), ligada no footer, no
+banner de cookies e no sitemap.
 
-**Opções:**
-- Criar `src/pages/privacidade.astro` com política de privacidade completa
-- Ou alterar `privacyUrl` para link externo (ex: Google Docs, Notion público)
+- [ ] **Revisão da Claudete** pós-produção (texto tem `TODO` no arquivo).
 
-### 4. Deploy em Produção (Netlify / Cloudflare Pages / Vercel)
-GitHub Pages funciona, mas para:
-- Formulário Netlify Forms → **precisa Netlify**
-- Headers de segurança (CSP, HSTS) → Netlify/Cloudflare
-- Preview deploys automáticos → Netlify/Vercel
-- Edge functions / redirects → Netlify/Cloudflare
+### 4. Deploy em Produção ✅ (VPS Oracle + GitHub Actions)
+Decisão: hospedagem em **VPS própria (Oracle Cloud `sa-saopaulo-1`, `144.22.239.47`)**
+com Nginx servindo o build estático — **sem Netlify/Vercel/GitHub Pages**.
 
-**Checklist deploy:**
-- [ ] Conectar repo no Netlify/Cloudflare
-- [ ] Build command: `npm run build`
-- [ ] Output dir: `dist`
-- [ ] Variáveis de ambiente (se houver secrets)
-- [ ] Domínio customizado + SSL
-- [ ] Redirects www → non-www (ou vice-versa)
+- [x] Repo conectado ao GitHub Actions (`.github/workflows/deploy.yml`)
+- [x] Build automatizado: `npm run build` → rsync para `/var/www/claudete`
+- [x] HTTPS (Let's Encrypt) + redirect `http → https`
+- [x] Smoke test pós-deploy
+- [ ] **Domínio oficial + certificado nele** (hoje: `sslip.io` provisório)
+- [ ] Redirect www ↔ non-www + headers de segurança (HSTS) no Nginx do domínio real
+
+Detalhes de infra, firewall e acesso: ver `INSTANCIA.md` e `ACESSO-VPS.md`.
 
 ---
 
@@ -102,8 +85,8 @@ Implementado em `tests/e2e/` + `playwright.config.ts` + CI (`.github/workflows/t
 ---
 
 ### 6. Otimizações Adicionais
-- [ ] **Imagens**: já feito (AVIF + srcset + densities)
-- [ ] **Fontes**: self-host (baixar Fraunces/Manrope → `/public/fonts/`) para evitar Google Fonts request
+- [x] **Imagens**: AVIF + srcset + densities
+- [x] **Fontes**: self-host via `@fontsource-variable/fraunces` + `manrope` (sem Google Fonts)
 - [ ] **Service Worker** (Workbox) para cache offline
 - [ ] **Critical CSS** inline (Astro já faz parcialmente)
 
@@ -162,16 +145,19 @@ Integrar Calendly / Cal.com / Nylas no lugar do WhatsApp direto.
 # 1. Atualiza main local
 git checkout main && git pull origin main
 
-# 2. Cria branch para próxima tarefa
-git checkout -b setup-formspree
-# edita src/config/site.ts com endpoint Formspree
-git add -A && git commit -m "config: Formspree endpoint configurado"
-git push origin setup-formspree
-gh pr create --title "config: Formspree endpoint" --body "..."
+# 2. Publica: commit + push na main dispara deploy automático E testes E2E
+git add -A && git commit -m "feat: ..."
+git push origin main
 
-# 3. Deploy Netlify
-# Conecta repo → build: npm run build → output: dist
+# 3. Acompanha
+gh run list --limit 5
+gh run watch <run-id> --exit-status
+
+# Deploy manual (fallback): npm run deploy   (build + rsync p/ VPS)
 ```
+
+> Infraestrutura/acesso: `INSTANCIA.md` e `ACESSO-VPS.md` (fora do git, cópia no servidor).
+> Atalho SSH nesta máquina: `ssh claudete-vps`.
 
 ---
 
@@ -181,6 +167,9 @@ Antes de substituir o Wix e apontar o DNS para `claudetenunes.com`:
 
 1. **Revisão de texto** — A Claudete deve revisar `src/pages/privacidade.astro` e confirmar com o CRP a seção de avaliações do Google (índice 4 do PENDENCIAS.md original).
 2. **DNS / e-mail** — Antes de trocar o DNS, anotar as URLs antigas do sitemap do Wix e os registros MX de e-mail, para não perder atendimento nem tráfego existente.
+3. **Domínio + certificado** — Hoje o site responde em `https://144.22.239.47.sslip.io` para testes.
+   Ao apontar o DNS, emitir o Let's Encrypt para o domínio real e remover o `sslip.io` do Nginx.
+4. **Analytics + Formspree** — definir o ID de analytics e confirmar um envio real do formulário antes de divulgar o novo site.
 
 ---
 
@@ -195,3 +184,7 @@ Antes de substituir o Wix e apontar o DNS para `claudetenunes.com`:
 | `src/pages/index.astro` | Home (inclui ContactForm na seção Contato) |
 | `src/layouts/Layout.astro` | Layout global (injeta Analytics + CookieConsent) |
 | `astro.config.mjs` | Config Astro + Sharp images |
+| `.github/workflows/deploy.yml` | Deploy automático para a VPS |
+| `.github/workflows/tests.yml` | Testes E2E (Playwright) no CI |
+| `tests/e2e/` | 24 testes E2E |
+| `INSTANCIA.md` / `ACESSO-VPS.md` | Infra da VPS + como acessar (fora do git; cópia em `/home/ubuntu/`) |
