@@ -6,3 +6,6 @@ dist/
 !.env.example
 .DS_Store
 *.log
+
+# Documentação interna da instância (não versionar)
+INSTANCIA.md
