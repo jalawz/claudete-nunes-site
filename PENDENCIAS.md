@@ -36,16 +36,15 @@ form: {
 ---
 
 ### 2. Configurar Analytics (IDs de produção)
-**Arquivo:** `src/config/site.ts` → `analytics`
+**Arquivo:** `src/config/site.ts` → `analytics` (agora lê de variáveis de ambiente)
 
-```typescript
-analytics: {
-  plausibleDomain: 'claudetenunes.com',     // ← SEU DOMÍNIO
-  gaMeasurementId: 'G-XXXXXXXXXX',          // ← GA4 Measurement ID
-  umamiWebsiteId: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',  // ← Umami Website ID
-},
+Recomendado: definir no build/deploy (GitHub → Settings → Variables/Secrets ou `.env`):
+```bash
+PUBLIC_PLAUSIBLE_DOMAIN=claudetenunes.com
+PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+PUBLIC_UMAMI_WEBSITE_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 ```
-> Deixe vazio `''` se não for usar aquele provider.
+Ou preencher direto no `src/config/site.ts`. Deixe vazio se não for usar aquele provider.
 
 ---
 
@@ -75,14 +74,15 @@ GitHub Pages funciona, mas para:
 
 ---
 
-### 5. Testes E2E (Playwright)
-Criar `tests/` com cenários:
-- [ ] Home carrega + hero visível
-- [ ] Navegação mobile abre/fecha
-- [ ] Botões WhatsApp abrem link correto
-- [ ] Formulário: validação + envio (mock)
-- [ ] Banner LGPD: abre, aceita, rejeita, salva preferências
-- [ ] Schema.org válido (Google Rich Results Test)
+### 5. Testes E2E (Playwright) ✅
+Implementado em `tests/e2e/` + `playwright.config.ts` + CI (`.github/workflows/tests.yml`).
+**24 testes, rodando local (`npm run test:e2e`) e no GitHub Actions.**
+- [x] Home carrega + hero visível
+- [x] Navegação mobile abre/fecha (clique, Escape, foco, link)
+- [x] Botões WhatsApp abrem link correto (hero, footer, flutuante)
+- [x] Formulário: validação + envio (mock sucesso/erro)
+- [x] Banner LGPD: abre, aceita, rejeita, salva preferências e reabre
+- [x] Schema.org: JSON-LD válido (parse no teste). Rich Results externo fica manual
 - [x] Lighthouse: Performance > 90, Acessibilidade > 95, SEO > 95
       → **11/12/2026: 100/100/100/100 (mobile e desktop)** em produção
       (corrigidos contraste do botão primário, hierarquia de títulos do footer e nome acessível dos links `.brand`)
