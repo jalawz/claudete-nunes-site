@@ -28,6 +28,7 @@ interface Props {
   section?: string;
   tags?: string[];
   includeLocalBusinessSchema?: boolean; // apenas na homepage
+  noindex?: boolean; // páginas que não devem ser indexadas (ex.: 404)
 }
 
 const {
@@ -42,6 +43,7 @@ const {
   section = 'Psicologia',
   tags = siteConfig.seo.keywords,
   includeLocalBusinessSchema = false,
+  noindex = false,
 } = Astro.props;
 
 const { url: siteUrl } = siteConfig;
@@ -49,8 +51,9 @@ const base = import.meta.env.BASE_URL;
 const fullImageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
 const pageUrl = canonicalURL.startsWith('http') ? canonicalURL : `${siteUrl}${canonicalURL}`;
 
-// Bloquear indexação em versões de teste (GitHub Pages, etc.)
+// Bloquear indexação em versões de teste (GitHub Pages, etc.) e páginas noindex
 const isPreview = base !== '/' || import.meta.env.PUBLIC_NOINDEX === 'true';
+const robotsContent = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
 
 // Schemas
 const pageSchema = webPageSchema({
@@ -82,9 +85,9 @@ const localBizSchema = localBusinessSchema();
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content={author} />
-    <meta name="robots" content={isPreview ? 'noindex, nofollow' : 'index, follow'} />
-    <link rel="canonical" href={pageUrl} />
-    <link rel="sitemap" type="application/xml" href={`${base}sitemap-index.xml`} />
+    <meta name="robots" content={robotsContent} />
+    {!noindex && <link rel="canonical" href={pageUrl} />}
+    <link rel="sitemap" type="application/xml" href={`${base}sitemap.xml`} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={type} />

@@ -4,4 +4,4 @@ Allow: /
 Allow: /manifest.json
 
 # Sitemap
-Sitemap: https://claudetenunes.com/sitemap-index.xml
+Sitemap: https://claudetenunes.com/sitemap.xml

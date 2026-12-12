@@ -100,7 +100,7 @@ Implementado em `tests/e2e/` + `playwright.config.ts` + CI (`.github/workflows/t
 ## 🟢 Prioridade Baixa / Nice to Have
 
 ### 7. Blog / Artigos (SEO Long Tail)
-Já tem `rss.xml.js` e `sitemap-index.xml.js` prontos.
+Sitemap em `sitemap.xml.js` já pronto (RSS precisaria ser criado).
 ```
 src/content/blog/
   ├── ansiedade-sintomas-tratamento.md
