@@ -29,7 +29,7 @@ const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href={joinUrl(base, '/')} class="brand" aria-label={`${psychologist.name} - Psicologia`}>
+        <a href={joinUrl(base, '/')} class="brand">
           <span class="brand-mark" aria-hidden="true">CN</span>
           <span class="brand-text">
             <strong>{psychologist.name}</strong>
@@ -41,7 +41,7 @@ const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
       </div>
 
       <div class="footer-col">
-        <h4>Navegação</h4>
+        <h3>Navegação</h3>
         <ul>
           {navigation.links.map((link) => (
             <li><a href={joinUrl(base, link.href, link.anchor)}>{link.label}</a></li>
@@ -50,7 +50,7 @@ const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
       </div>
 
       <div class="footer-col">
-        <h4>Atendimento</h4>
+        <h3>Atendimento</h3>
         <address>
           <p><strong>Presencial:</strong> {locations.presencial.days} na {locations.presencial.neighborhood}, {locations.presencial.zone} — {locations.presencial.city}/{locations.presencial.state}</p>
           <p><strong>{locations.guarulhos.city}:</strong> {locations.guarulhos.note}</p>
@@ -60,7 +60,7 @@ const joinUrl = (baseUrl: string, href: string, anchor?: string) => {
       </div>
 
       <div class="footer-col">
-        <h4>Agendamento</h4>
+        <h3>Agendamento</h3>
         <p>Sessões com hora marcada, presencial ou online.</p>
         <p style="margin-top: 1rem;">
           <a href={whatsappUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
