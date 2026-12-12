@@ -83,7 +83,9 @@ Criar `tests/` com cenários:
 - [ ] Formulário: validação + envio (mock)
 - [ ] Banner LGPD: abre, aceita, rejeita, salva preferências
 - [ ] Schema.org válido (Google Rich Results Test)
-- [ ] Lighthouse: Performance > 90, Acessibilidade > 95, SEO > 95
+- [x] Lighthouse: Performance > 90, Acessibilidade > 95, SEO > 95
+      → **11/12/2026: 100/100/100/100 (mobile e desktop)** em produção
+      (corrigidos contraste do botão primário, hierarquia de títulos do footer e nome acessível dos links `.brand`)
 
 ---
 
