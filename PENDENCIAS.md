@@ -87,6 +87,18 @@ Implementado em `tests/e2e/` + `playwright.config.ts` + CI (`.github/workflows/t
       → **11/12/2026: 100/100/100/100 (mobile e desktop)** em produção
       (corrigidos contraste do botão primário, hierarquia de títulos do footer e nome acessível dos links `.brand`)
 
+### 5.1. SEO técnico ✅ (auditoria 11/12/2026)
+- [x] Títulos e meta descriptions únicos e no tamanho ideal
+- [x] Um único `<h1>` por página e hierarquia correta
+- [x] `canonical` por página
+- [x] 404 com `noindex` (sem canonical)
+- [x] Sitemap em `/sitemap.xml` (robots.txt atualizado)
+- [x] Schema.org: WebPage, Psychologist, FAQPage e Service
+- [x] Todas as imagens com `alt`
+- [x] Links internos sem 404
+- [ ] Revisar `streetAddress` do Schema (hoje = bairro "Penha") com a Claudete
+- [ ] Adicionar Google Business Profile ao `sameAs` (quando existir)
+
 ---
 
 ### 6. Otimizações Adicionais

@@ -89,7 +89,7 @@ export const siteConfig = {
   // SEO / Schema
   seo: {
     defaultTitle: 'Psicóloga Claudete Nunes | TCC na Zona Leste e Online',
-    defaultDescription: 'Psicóloga Claudete Nunes: 13 anos de experiência em TCC para ansiedade, autoestima e conflitos. Online para todo o Brasil e presencial às quartas na Penha, SP.',
+    defaultDescription: 'Psicóloga Claudete Nunes: 13 anos em TCC para ansiedade, autoestima e conflitos. Online para todo o Brasil e presencial às quartas na Penha, SP.',
     ogImage: '/og-image.jpg',
     twitterHandle: '',
     author: 'Claudete Nunes',
