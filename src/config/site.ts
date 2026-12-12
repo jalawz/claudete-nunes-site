@@ -131,11 +131,11 @@ export const siteConfig = {
     ],
   },
 
-  // Analytics (configurar ID depois)
+  // Analytics (configurável por variável de ambiente no build)
   analytics: {
-    plausibleDomain: '', // ex: 'claudetenunes.com'
-    gaMeasurementId: '', // ex: 'G-XXXXXXXXXX'
-    umamiWebsiteId: '', // ex: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+    plausibleDomain: import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN ?? '', // ex: 'claudetenunes.com'
+    gaMeasurementId: import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? '', // ex: 'G-XXXXXXXXXX'
+    umamiWebsiteId: import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '', // ex: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
   },
 
   // LGPD / Consentimento de cookies

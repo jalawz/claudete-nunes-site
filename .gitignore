@@ -9,3 +9,9 @@ dist/
 
 # Documentação interna da instância (não versionar)
 INSTANCIA.md
+
+# Playwright
+playwright-report/
+blob-report/
+test-results/
+.playwright/
